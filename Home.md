@@ -13,5 +13,5 @@ O sistema permite que o assinante:
 ## Conteúdo do Projeto
 
 - [Sequência de Telas](https://github.com/eduhsc7/projeto-de-software/wiki/Sequ%C3%AAncia-de-Telas)
-- [Diagrama de Classes de Domínio](Diagrama-de-Classes)
+- [Lista de Classes Candidatas](https://github.com/eduhsc7/projeto-de-software/wiki/Lista-de-Classes-Candidatas)
 - [Vídeo de Apresentação](Video)[text](url)[text](url)
