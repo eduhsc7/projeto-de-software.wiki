@@ -1,4 +1,3 @@
-# Lista de classes candidatas
 
 - Assinante
 - Assinatura
