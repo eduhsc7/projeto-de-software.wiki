@@ -12,6 +12,6 @@ O sistema permite que o assinante:
 
 ## Conteúdo do Projeto
 
-- [Protótipo de Telas](Prototipo-de-Telas)
+- [Sequência de Telas](https://github.com/eduhsc7/projeto-de-software/wiki/Sequ%C3%AAncia-de-Telas)
 - [Diagrama de Classes de Domínio](Diagrama-de-Classes)
 - [Vídeo de Apresentação](Video)[text](url)[text](url)
