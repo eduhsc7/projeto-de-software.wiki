@@ -1,0 +1,3 @@
+O presente trabalho tem como objetivo modelar o domínio de um sistema de assinatura semanal de frutas, legumes e verduras, a partir do cenário de caso de uso "Assinar Serviço de Feira".
+
+A modelagem foi realizada seguindo o método de identificação de classes, associações e propriedades a partir da análise do problema.
