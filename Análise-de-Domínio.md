@@ -70,5 +70,7 @@ Identificador gerado ao final da assinatura.
 Conjunto de produtos disponíveis na semana.
 
 ## 4. Diagrama de Classes de Domínio
-## 5. Fluxo Principal (Protótipo)
+
+
+![Diagrama de Classes de Domínio Link](https://www.plantuml.com/plantuml/uml/XLB1RjGm4BtxAqOvLjggN7D0hPOYLU9GiHBtQJmD8nnF68yvjF19V0K_HjO9E0bQSRBrvitpcpU-JOPgUGWkqBE12IZtdmqyAtN64fsn1O9tZBtYWE09ZW5JeWH-WcNuzJEom05Ed8ncmbrA7D6o8fmcA69mBdtXEE8a0Tsv_SvC-IaRFNGIJ_n2SEDSgIpTqGXU7K178GTKzsDRBkAl5NqC66LJ0eWoq7ICf2oUE_RegNOSAHakzjPA3qP3gHMDhncZxJeVLNms-Vj6hRpNR1jR7wZF0wsHJwH-v_q-UbBgv3wQKZ-_gndFwbEpIabXNBsFFGuK5mVVC8XEPpAqd5RpeHhAKSdppAngKyk_8vbq4ZR4bPHXa5vgMW2ft3_ICod5Zl7CdiS_7Bw__PEHMmBOO4i4Mz3LjJTlcga6pStrzLMptdSBIXZu1Lq55tOvzf-WXMnycR_z0YtqfEZMM25T5NAnKhz62vr4ey5LgBcgFkQPYjzpFeT4SCd3VlajZ99IvWlqkll5RmKgQxlx_yPGbxzexlPTkIM5EftdD4hafrdStLBqUGY_0G00)
 
