@@ -1,21 +1,24 @@
-# Sistema de Assinatura de Feira Semanal
+# Serviço de Assinatura de Marmitas
 
-## Descrição
-Este projeto apresenta um sistema de assinatura semanal de frutas, legumes e verduras.
+Projeto desenvolvido para a disciplina de **Projeto de Software**.
 
-O sistema permite que o assinante:
-- escolha um plano
-- monte uma cesta semanal
-- informe endereço de entrega
-- realize pagamento
-- receba confirmação com protocolo
+O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar Plano de Refeições”**, referente à plataforma **Minha Refeição**, que permite ao usuário contratar um plano de assinatura de marmitas, selecionar refeições, definir preferências alimentares, informar endereço de entrega e realizar o pagamento da assinatura.
 
-## Conteúdo do Projeto
+## Integrantes
 
-- [Sequência de Telas](https://github.com/eduhsc7/projeto-de-software/wiki/Sequ%C3%AAncia-de-Telas)
-- [Lista de Classes Candidatas](https://github.com/eduhsc7/projeto-de-software/wiki/Lista-de-Classes-Candidatas)
-- [Apresentação Protótipo](https://github.com/eduhsc7/projeto-de-software/wiki/Apresenta%C3%A7%C3%A3o-Prot%C3%B3tipo)
-- [Diagrama de Sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Diagrama-de-Sequência)
-- [Diagrama de Classes de Projeto](https://github.com/eduhsc7/projeto-de-software/wiki/Diagrama-de-Classes-de-Projeto)
+- **Eduardo Henrique de Souza Cruz**
+  - RA: **10358690**
+- **Vinicius Rampazi de Oliveira**
+  - RA: **10426499**
+- **Eduardo Henrique de Souza Cruz**
+  - RA: **10358690**
 
+## Entregas
 
+### N1
+
+- [Entrega 1 – Storyboard e Fluxo Principal]()
+- [Classes Candidatas Identificadas]()
+- [Vídeo Explicativo]()
+
+## Repositório
