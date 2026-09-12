@@ -17,7 +17,7 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 
 ### N1
 
-- [Entrega 1 – Storyboard e Fluxo Principal]()
+- [Protótipo - Diagrama de Telas]()
 - [Classes Candidatas Identificadas]()
 - [Vídeo Explicativo]()
 
