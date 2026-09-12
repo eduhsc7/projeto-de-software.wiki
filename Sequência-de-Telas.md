@@ -325,13 +325,3 @@ A confirmação apresenta informações relacionadas a:
 **Confirmação**
 
 ---
-
-## Observação
-
-Este storyboard representa somente o **Fluxo Principal (Caminho Feliz)** do cenário de uso **“Assinar Plano de Refeições”**.
-
-Não estão representados nesta sequência os fluxos alternativos relacionados a:
-
-- Código de confirmação inválido;
-- Quantidade de refeições incompatível com o plano;
-- Pagamento não autorizado.
