@@ -12,7 +12,7 @@ O fluxo apresentado corresponde ao **caminho feliz**, considerando que todas as 
 
 O protótipo completo da sequência de telas está disponível no arquivo PowerPoint abaixo:
 
-[📎 Visualizar/Baixar PowerPoint da Entrega 1](https://github.com/eduhsc7/projeto-de-software/blob/main/prototipo_e_classes_candidatas.pptx)
+[📎 Baixar PowerPoint da Entrega 1](https://github.com/eduhsc7/projeto-de-software/blob/main/prototipo_e_classes_candidatas.pptx)
 
 ---
 
