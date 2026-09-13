@@ -20,6 +20,8 @@ O protótipo completo da sequência de telas está disponível no arquivo PowerP
 
 A sequência resumida do caminho feliz é:
 
+<img width="1352" height="458" alt="image" src="https://github.com/user-attachments/assets/6f985667-9d83-428c-b192-aa1802d67eeb" />
+
 **01. Celular**  
 ↓  
 **02. Código SMS**  
@@ -54,7 +56,7 @@ O sistema utiliza o número informado para enviar um código de confirmação po
 
 **Ação do usuário:** informar o número de celular e selecionar **“Enviar código”**.
 
-<!-- Inserir aqui a imagem da tela "Informar celular" -->
+<img width="312" height="577" alt="image" src="https://github.com/user-attachments/assets/62c68e8c-3150-499d-b516-41580cd889e6" />
 
 ---
 
@@ -66,7 +68,7 @@ O sistema verifica o código informado.
 
 **Ação do usuário:** digitar o código recebido e selecionar **“Confirmar código”**.
 
-<!-- Inserir aqui a imagem da tela "Validar SMS" -->
+<img width="304" height="573" alt="image" src="https://github.com/user-attachments/assets/9a4c09e4-c7d7-4798-bac4-cd17a4a2870a" />
 
 ---
 
@@ -78,7 +80,7 @@ A escolha do plano de assinatura é então liberada.
 
 **Ação do usuário:** selecionar **“Continuar”**.
 
-<!-- Inserir aqui a imagem da tela "Código validado" -->
+<img width="309" height="576" alt="image" src="https://github.com/user-attachments/assets/a98363de-06a2-4b55-a76c-eeff0136e620" />
 
 ---
 
@@ -96,7 +98,7 @@ Cada plano apresenta informações relacionadas à quantidade de refeições, pe
 
 **Ação do usuário:** escolher o plano desejado e selecionar **“Selecionar plano”**.
 
-<!-- Inserir aqui a imagem da tela "Planos disponíveis" -->
+<img width="315" height="575" alt="image" src="https://github.com/user-attachments/assets/3e576219-2012-4765-a58d-01025b9e3264" />
 
 ---
 
@@ -112,7 +114,7 @@ No protótipo, o plano selecionado apresenta:
 
 **Ação do usuário:** verificar as informações e selecionar **“Confirmar”**.
 
-<!-- Inserir aqui a imagem da tela "Confirmar plano" -->
+<img width="315" height="575" alt="image" src="https://github.com/user-attachments/assets/43888e95-2267-46e7-a59b-2f95dbd9c8b1" />
 
 ---
 
@@ -130,7 +132,7 @@ As opções apresentadas posteriormente devem considerar o plano contratado e as
 
 **Ação do usuário:** selecionar suas preferências e escolher **“Salvar preferências”**.
 
-<!-- Inserir aqui a imagem da tela "Preferências" -->
+<img width="313" height="576" alt="image" src="https://github.com/user-attachments/assets/c569e73d-d9c4-4917-b44a-f8879a5acddb" />
 
 ---
 
@@ -142,7 +144,7 @@ O assinante seleciona os pratos principais que deseja receber.
 
 **Ação do usuário:** selecionar os pratos desejados e escolher **“Adicionar pratos”**.
 
-<!-- Inserir aqui a imagem da tela "Pratos principais" -->
+<img width="308" height="576" alt="image" src="https://github.com/user-attachments/assets/646b0dd6-f3aa-4217-a97d-b88877c9abbd" />
 
 ---
 
@@ -154,7 +156,7 @@ O assinante seleciona os acompanhamentos desejados.
 
 **Ação do usuário:** selecionar os acompanhamentos e escolher **“Adicionar acomp.”**.
 
-<!-- Inserir aqui a imagem da tela "Acompanhamentos" -->
+<img width="304" height="573" alt="image" src="https://github.com/user-attachments/assets/e818101d-b5f7-49da-8cd6-e9625756cb61" />
 
 ---
 
@@ -168,7 +170,7 @@ Neste caminho feliz, a quantidade selecionada permanece compatível com o limite
 
 **Ação do usuário:** selecionar as sobremesas e escolher **“Adicionar sobremesas”**.
 
-<!-- Inserir aqui a imagem da tela "Sobremesas" -->
+<img width="307" height="578" alt="image" src="https://github.com/user-attachments/assets/6f96f13b-b109-4a73-903b-d6445a545ed6" />
 
 ---
 
@@ -188,7 +190,7 @@ O resumo apresenta informações como:
 
 **Ação do usuário:** revisar as informações e selecionar **“Confirmar pedido”**.
 
-<!-- Inserir aqui a imagem da tela "Resumo do pedido" -->
+<img width="305" height="570" alt="image" src="https://github.com/user-attachments/assets/cf39be74-ad28-4270-8cf7-999cc5251c6d" />
 
 ---
 
@@ -207,7 +209,7 @@ Também é apresentada a previsão da primeira entrega.
 
 **Ação do usuário:** informar o endereço e selecionar **“Confirmar endereço”**.
 
-<!-- Inserir aqui a imagem da tela "Endereço de entrega" -->
+<img width="307" height="571" alt="image" src="https://github.com/user-attachments/assets/5857159d-9551-4abf-ab19-aa4d307affa3" />
 
 ---
 
@@ -223,7 +225,7 @@ O sistema informa que a próxima etapa será o preenchimento dos dados de pagame
 
 **Ação do usuário:** selecionar **“Ir para pagamento”**.
 
-<!-- Inserir aqui a imagem da tela "Aguardando pagamento" -->
+<img width="320" height="575" alt="image" src="https://github.com/user-attachments/assets/6c81f737-68c0-4caf-8192-994dc8e9a460" />
 
 ---
 
@@ -241,7 +243,7 @@ Neste momento, o status da assinatura permanece como **Aguardando Pagamento**.
 
 **Ação do usuário:** preencher os dados do cartão e selecionar **“Finalizar pagamento”**.
 
-<!-- Inserir aqui a imagem da tela "Pagamento" -->
+<img width="320" height="575" alt="image" src="https://github.com/user-attachments/assets/6c81f737-68c0-4caf-8192-994dc8e9a460" />
 
 ---
 
@@ -257,7 +259,7 @@ O sistema registra o pagamento realizado.
 
 **Ação:** o sistema atualiza os status da assinatura e do pedido.
 
-<!-- Inserir aqui a imagem da tela "Autorização" -->
+<img width="323" height="578" alt="image" src="https://github.com/user-attachments/assets/ffa574e8-9e6d-4728-b46e-44d1044e59a6" />
 
 ---
 
@@ -288,7 +290,7 @@ A confirmação apresenta informações relacionadas a:
 
 **Ação do usuário:** selecionar **“Encerrar”**.
 
-<!-- Inserir aqui a imagem da tela "Confirmação" -->
+<img width="320" height="576" alt="image" src="https://github.com/user-attachments/assets/a637c6bd-5dbb-42a0-8feb-6a08a7a38e8e" />
 
 ---
 
