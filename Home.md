@@ -10,8 +10,8 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
   - RA: **10358690**
 - **Vinicius Rampazi de Oliveira**
   - RA: **10426499**
-- **Eduardo Henrique de Souza Cruz**
-  - RA: **10358690**
+- **Danilo Maciel de Freitas**
+  - RA: **10419452**
 
 ## Entregas
 
