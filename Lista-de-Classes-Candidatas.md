@@ -1,18 +1,15 @@
-
 - Assinante
-- Assinatura
 - PlanoAssinatura
-- CestaSemanal
-- Produto
-- Fruta
-- Legume
-- Verdura
-- ItemCesta
+- Assinatura
+- PreferenciaAlimentar
 - EnderecoEntrega
+- Cardapio
+- Pedido
+- PratoPrincipal
+- Acompanhamento
+- Sobremesa
 - Pagamento
 - CartaoCredito
-- Protocolo
+- OperadoraCartaoCredito
 - CodigoConfirmacao
-- SMS
-- Entrega
-- CatalogoSemanal
+- Protocolo
