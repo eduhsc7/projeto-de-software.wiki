@@ -34,6 +34,7 @@ O diagrama abrange:
 ## 2. Diagrama
 
 ![Diagrama de classes de domínio sem notas](https://github.com/user-attachments/assets/c3131c6a-b55e-4825-a314-66f262a05a7f)
+
 ---
 
 ## 3. Como Ler o Diagrama
