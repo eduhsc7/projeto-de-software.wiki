@@ -33,85 +33,7 @@ O diagrama abrange:
 
 ## 2. Diagrama
 
-```mermaid
-classDiagram
-direction TB
-
-class Assinante {
-    celular: Texto
-}
-
-class PreferenciaAlimentar {
-    descricao: Texto
-}
-
-class PlanoAssinatura {
-    nome: Texto
-    quantidadeRefeicoes: Inteiro
-    periodicidadeEntrega: Texto
-    valor: Dinheiro
-}
-
-class Assinatura {
-    status: SituacaoAssinatura
-    valorContratado: Dinheiro
-    numeroProtocolo: Texto
-    previsaoPrimeiraEntrega: Data
-}
-
-class EnderecoEntrega {
-    logradouro: Texto
-    numero: Texto
-    complemento: Texto
-    bairro: Texto
-    cidade: Texto
-    uf: Texto
-    cep: Texto
-}
-
-class Pedido {
-    status: SituacaoPedido
-}
-
-class ItemPedido {
-    quantidade: Inteiro
-}
-
-class OpcaoCardapio {
-    nome: Texto
-    categoria: CategoriaAlimento
-}
-
-class Cardapio {
-    inicioVigencia: Data
-    fimVigencia: Data
-}
-
-class Pagamento {
-    valor: Dinheiro
-    dataHoraConfirmacao: DataHora
-}
-
-class OperadoraCartao {
-    nome: Texto
-}
-
-Assinante "1" -- "0..*" Assinatura : contrata
-Assinante "0..*" -- "0..*" PreferenciaAlimentar : informa
-Assinatura "0..*" -- "1" PlanoAssinatura : adota
-Assinatura "1" -- "0..1" EnderecoEntrega : define
-Assinatura "1" -- "0..1" Pedido : origina pedido inicial
-Assinatura "1" -- "0..1" Pagamento : tem pagamento confirmado
-
-Pedido "1" *-- "0..*" ItemPedido : contém
-ItemPedido "0..*" -- "1" OpcaoCardapio : seleciona
-
-Cardapio "0..*" -- "1..*" OpcaoCardapio : oferece
-PlanoAssinatura "0..*" -- "1..*" OpcaoCardapio : permite
-OpcaoCardapio "0..*" -- "0..*" PreferenciaAlimentar : atende
-
-OperadoraCartao "1" -- "0..*" Pagamento : autoriza
-```
+![Diagrama de classes de domínio sem notas](https://github.com/user-attachments/assets/c3131c6a-b55e-4825-a314-66f262a05a7f)
 ---
 
 ## 3. Como Ler o Diagrama
@@ -131,7 +53,7 @@ As **multiplicidades** indicam quantas instâncias de uma classe podem se relaci
 
 Na relação entre `Assinante` e `Assinatura`, por exemplo, o `0..*` junto de `Assinatura` significa que um assinante pode ter várias assinaturas ou ainda não ter nenhuma. O `1` junto de `Assinante` significa que cada assinatura pertence a exatamente um assinante.
 
-O **losango preenchido** junto de `Pedido` indica composição com `ItemPedido`. As **caixas de notas** contêm explicações ou restrições; elas não representam novas classes. As cores dependem do tema de visualização e não acrescentam significado à notação.
+O **losango preenchido** junto de `Pedido` indica composição com `ItemPedido`. As cores ajudam na leitura e não acrescentam significado à notação.
 
 ---
 
