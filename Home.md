@@ -19,6 +19,7 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 
 - [Protótipo - Diagrama de Telas](https://github.com/eduhsc7/projeto-de-software/wiki/Prot%C3%B3tipo-%E2%80%90-Diagrama-de-Telas)
 - [Classes Candidatas Identificadas]()
+- [Diagrama de Classes de Domínio](https://github.com/eduhsc7/projeto-de-software/wiki/Diagrama-de-Classes-de-Dom%C3%ADnio)
 - [Vídeo Explicativo]()
 
 ## Repositório
