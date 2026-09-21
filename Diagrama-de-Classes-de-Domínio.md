@@ -111,11 +111,6 @@ PlanoAssinatura "0..*" -- "1..*" OpcaoCardapio : permite
 OpcaoCardapio "0..*" -- "0..*" PreferenciaAlimentar : atende
 
 OperadoraCartao "1" -- "0..*" Pagamento : autoriza
-
-note for Assinatura "Protocolo e previsão são opcionais durante a contratação."
-note for Pedido "Pedido aprovado exige seleção válida e pagamento confirmado."
-note for ItemPedido "Quantidade deve ser maior que zero."
-note for OpcaoCardapio "Categoria: prato principal, acompanhamento ou sobremesa."
 ```
 ---
 
