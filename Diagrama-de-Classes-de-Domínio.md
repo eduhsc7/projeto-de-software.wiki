@@ -33,7 +33,7 @@ O diagrama abrange:
 
 ## 2. Diagrama
 
-![Diagrama de classes de domínio sem notas](https://github.com/user-attachments/assets/c3131c6a-b55e-4825-a314-66f262a05a7f)
+![Diagrama de classes de domínio revisado com agregação e composição](https://github.com/user-attachments/assets/41232350-6e1d-4961-956a-28a4af43ec39)
 
 ---
 
@@ -54,7 +54,9 @@ As **multiplicidades** indicam quantas instâncias de uma classe podem se relaci
 
 Na relação entre `Assinante` e `Assinatura`, por exemplo, o `0..*` junto de `Assinatura` significa que um assinante pode ter várias assinaturas ou ainda não ter nenhuma. O `1` junto de `Assinante` significa que cada assinatura pertence a exatamente um assinante.
 
-O **losango preenchido** junto de `Pedido` indica composição com `ItemPedido`. As cores ajudam na leitura e não acrescentam significado à notação.
+O **losango preenchido** indica composição: aparece em `Pedido` na relação com `ItemPedido` e em `Assinatura` na relação com sua cópia de `EnderecoEntrega`. O **losango vazio** em `Cardapio` indica agregação compartilhada de `OpcaoCardapio`. Em ambos os casos, o losango fica na extremidade do todo.
+
+As caixas identificadas por **«enumeration»** definem os valores permitidos para os atributos de categoria e situação. Elas são tipos do domínio, não novas entidades. Nos atributos, `[0..1]` indica um valor opcional e `{> 0}` indica quantidade positiva. As cores ajudam na leitura e não acrescentam significado à notação.
 
 ---
 
@@ -98,7 +100,7 @@ Representa a contratação concreta de um plano por um assinante.
 
 `PlanoAssinatura` descreve a oferta; `Assinatura` registra uma contratação dessa oferta. A separação permite que várias contratações adotem o mesmo plano.
 
-O protocolo e a previsão podem estar ausentes enquanto o processo está incompleto. Devem estar disponíveis na confirmação final, conforme o cenário.
+O protocolo e a previsão aparecem com multiplicidade `[0..1]` nos próprios atributos, pois podem estar ausentes enquanto o processo está incompleto. Ambos devem estar disponíveis na confirmação final, conforme o cenário. A assinatura passa a existir neste modelo após a escolha do plano.
 
 ### 4.5. EnderecoEntrega
 
@@ -108,7 +110,7 @@ Representa o destino informado para a contratação.
 
 Esses campos são um detalhamento de modelagem; o enunciado exige o endereço, mas não enumera todos os seus componentes. O complemento pode não se aplicar a determinado endereço.
 
-Cada objeto de endereço está ligado a uma assinatura. Duas contratações podem ter endereços com dados iguais sem compartilhar o mesmo objeto nesse modelo.
+**Decisão de modelagem:** `EnderecoEntrega` representa uma cópia dos dados de entrega pertencente exclusivamente à contratação, e não um endereço de uma agenda compartilhada. Por isso, foi adotada composição com `Assinatura`. Duas contratações podem guardar dados iguais em cópias distintas. Se o sistema passar a reutilizar o mesmo endereço cadastrado entre contratações, essa relação deverá ser revista como associação simples. O atributo `complemento` é opcional, indicado por `[0..1]`.
 
 ### 4.6. Pedido
 
@@ -133,7 +135,7 @@ Representa um alimento que pode ser selecionado.
 - **`nome`:** identificação da opção;
 - **`categoria`:** classificação como **prato principal**, **acompanhamento** ou **sobremesa**.
 
-As três categorias compartilham os atributos necessários neste escopo. Como o enunciado não exige atributos ou responsabilidades distintos para cada uma, elas foram representadas por um atributo de categoria.
+As três categorias compartilham os atributos necessários neste escopo. Como o enunciado não exige atributos ou responsabilidades distintos para cada uma, elas são valores da enumeração `CategoriaAlimento`: `PRATO_PRINCIPAL`, `ACOMPANHAMENTO` e `SOBREMESA`. Cada `OpcaoCardapio` tem uma categoria; não foram criadas subclasses sem características próprias.
 
 ### 4.9. Cardapio
 
@@ -165,7 +167,15 @@ Sua presença representa uma relação de negócio com o pagamento. A comunicaç
 
 `Texto`, `Inteiro`, `Dinheiro`, `Data` e `DataHora` são tipos conceituais. Não especificam tipos de uma linguagem de programação ou de um banco de dados.
 
-`SituacaoAssinatura`, `SituacaoPedido` e `CategoriaAlimento` indicam conjuntos de valores do domínio. O enunciado fornece **Aguardando Pagamento** e **Ativa** para a assinatura, **Aprovado** para o pedido e as três categorias de alimentos. O ciclo completo de estados não foi especificado.
+As enumerações agora aparecem explicitamente no desenho:
+
+| Tipo | Valores | Origem |
+| --- | --- | --- |
+| `CategoriaAlimento` | `PRATO_PRINCIPAL`, `ACOMPANHAMENTO`, `SOBREMESA` | Categorias do enunciado. |
+| `SituacaoAssinatura` | `EM_PREENCHIMENTO`, `AGUARDANDO_PAGAMENTO`, `ATIVA` | As duas últimas situações vêm do enunciado. `EM_PREENCHIMENTO` é uma decisão de modelagem para a contratação após a escolha do plano e antes da etapa de pagamento. |
+| `SituacaoPedido` | `EM_MONTAGEM`, `APROVADO` | `APROVADO` vem do enunciado. `EM_MONTAGEM` é uma decisão de modelagem para o pedido enquanto a seleção está sendo feita. |
+
+Esses valores cobrem o recorte inicial. Cancelamentos, estornos e o ciclo completo de uma assinatura recorrente continuam fora do escopo.
 
 ---
 
@@ -176,12 +186,12 @@ Sua presença representa uma relação de negócio com o pagamento. A comunicaç
 | **Assinante — Assinatura** | Um assinante pode contratar **zero ou várias assinaturas**. Cada assinatura pertence a **exatamente um assinante**. |
 | **Assinante — PreferenciaAlimentar** | Um assinante pode informar **zero ou várias preferências**. Uma preferência pode ser informada por **zero ou vários assinantes**. |
 | **Assinatura — PlanoAssinatura** | Cada assinatura adota **exatamente um plano**. Um plano pode ser adotado por **zero ou várias assinaturas**. |
-| **Assinatura — EnderecoEntrega** | Uma assinatura pode ter **zero ou um endereço** durante o preenchimento. Cada endereço representado pertence a **exatamente uma assinatura**. |
+| **Assinatura — EnderecoEntrega (composição)** | Uma assinatura pode ter **zero ou um endereço** durante o preenchimento. Cada endereço representado pertence a **exatamente uma assinatura**. |
 | **Assinatura — Pedido** | Uma assinatura pode originar **zero ou um pedido inicial**. Cada pedido pertence a **exatamente uma assinatura**. |
 | **Assinatura — Pagamento** | Uma assinatura pode ter **zero ou um pagamento confirmado**. Cada pagamento pertence a **exatamente uma assinatura**. |
-| **Pedido — ItemPedido** | Um pedido pode conter **zero ou vários itens** durante a montagem. Cada item pertence a **exatamente um pedido**. |
+| **Pedido — ItemPedido (composição)** | Um pedido pode conter **zero ou vários itens** durante a montagem. Cada item pertence a **exatamente um pedido**. |
 | **ItemPedido — OpcaoCardapio** | Cada item seleciona **exatamente uma opção**. Uma opção pode aparecer em **zero ou vários itens de pedido**. |
-| **Cardapio — OpcaoCardapio** | Um cardápio oferece **uma ou várias opções**. Uma opção pode aparecer em **zero ou vários cardápios**. |
+| **Cardapio — OpcaoCardapio (agregação)** | Um cardápio oferece **uma ou várias opções**. Uma opção pode aparecer em **zero ou vários cardápios**. |
 | **PlanoAssinatura — OpcaoCardapio** | Um plano permite **uma ou várias opções**. Uma opção pode ser permitida por **zero ou vários planos**. |
 | **OpcaoCardapio — PreferenciaAlimentar** | Uma opção pode atender a **zero ou várias preferências**. Uma preferência pode ser atendida por **zero ou várias opções**. |
 | **OperadoraCartao — Pagamento** | Uma operadora pode autorizar **zero ou vários pagamentos**. Cada pagamento tem **exatamente uma operadora** responsável. |
@@ -194,15 +204,35 @@ Os mínimos de uma opção por cardápio e por plano representam ofertas dispon�
 
 ---
 
-## 6. Composição entre Pedido e ItemPedido
+## 6. Agregação, Composição e Associações
 
-A relação entre `Pedido` e `ItemPedido` usa **composição**, indicada pelo losango preenchido no lado de `Pedido`.
+### 6.1. Composição: Pedido e ItemPedido
 
-Um item descreve uma seleção feita em um pedido específico. Ele tem pertencimento exclusivo e não possui existência independente desse pedido. No modelo conceitual, a destruição do pedido implica a destruição dos itens que ainda o compõem; isso não define uma política de exclusão física de registros de implementação.
+O losango preenchido fica em `Pedido`. Cada `ItemPedido` pertence a exatamente um pedido, registra uma seleção daquele pedido e não possui existência independente. Um pedido em montagem pode estar vazio (`0..*`); para ser aprovado, deve conter ao menos um item e respeitar as regras de seleção.
 
-`OpcaoCardapio`, por outro lado, é compartilhável entre pedidos. Remover um item não remove a opção do cardápio nem os itens de outros pedidos que a selecionam.
+No modelo conceitual, destruir o pedido implica destruir seus itens ainda contidos. Remover um item não remove a opção do cardápio selecionada, que pode ser utilizada por outros pedidos. Essa regra conceitual não impõe exclusão física de registros de banco de dados.
 
-As demais relações usam associações simples. Não foi atribuída a elas a mesma dependência de ciclo de vida dos itens.
+### 6.2. Composição: Assinatura e EnderecoEntrega
+
+O losango preenchido fica em `Assinatura`. Foi adotada a hipótese de que o endereço é uma cópia exclusiva da contratação. Essa cópia depende da assinatura e não é compartilhada por outra contratação. Destruir a assinatura como objeto conceitual implica destruir a cópia de endereço que a compõe.
+
+A multiplicidade `0..1` permite que a assinatura ainda não tenha endereço durante o preenchimento; a conclusão exige um endereço. Cancelar uma assinatura não significa destruir seu registro ou o histórico. O enunciado não especifica política de descarte.
+
+### 6.3. Agregação compartilhada: Cardapio e OpcaoCardapio
+
+O losango vazio fica em `Cardapio`. Um cardápio reúne uma ou mais opções, mas as opções têm existência independente e podem ser reutilizadas em outros cardápios.
+
+Retirar uma opção de um cardápio ou deixar de utilizar um cardápio não destrói a opção nem a remove dos demais cardápios e pedidos. A multiplicidade `0..*` no lado de Cardapio permite que uma opção esteja temporariamente fora de qualquer cardápio ou faça parte de vários deles.
+
+A agregação é uma decisão para explicitar esse agrupamento compartilhado. A associação simples da versão anterior também era válida; ela apenas não destacava a relação de todo e parte.
+
+### 6.4. Relações que permanecem associações simples
+
+- `Assinante — Assinatura` representa contratação; não estabelece destruição de contratos ao remover um cadastro.
+- `Assinatura — PlanoAssinatura` representa a adoção de uma oferta reutilizável.
+- `Assinatura — Pedido` e `Assinatura — Pagamento` são vínculos com registros do processo; o enunciado não estabelece dependência de destruição que justifique composição.
+- `PlanoAssinatura — OpcaoCardapio` expressa permissão, não propriedade das opções.
+- Preferências, opções e operadora mantêm sua existência independente das associações em que participam.
 
 ---
 
@@ -222,7 +252,7 @@ No **FA2 — Quantidade incompatível com o plano**, o sistema informa o limite 
 
 Após o armazenamento do endereço, a assinatura passa para **Aguardando Pagamento**, conforme o passo 23 do fluxo principal.
 
-O enunciado não nomeia a situação anterior da assinatura nem todas as situações intermediárias do pedido. Elas não foram inventadas no diagrama.
+O enunciado não nomeia as situações anteriores. Para representar o processo incompleto, a revisão adota `EM_PREENCHIMENTO` para a assinatura e `EM_MONTAGEM` para o pedido. São estados inferidos de modelagem, distintos das situações expressamente nomeadas no enunciado.
 
 ### 7.3. Pagamento não autorizado
 
