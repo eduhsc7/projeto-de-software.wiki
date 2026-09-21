@@ -117,9 +117,6 @@ note for Pedido "Pedido aprovado exige seleção válida e pagamento confirmado.
 note for ItemPedido "Quantidade deve ser maior que zero."
 note for OpcaoCardapio "Categoria: prato principal, acompanhamento ou sobremesa."
 ```
-
-O bloco Mermaid é o fonte editável do diagrama. As notas junto às classes registram condições que complementam os atributos e as multiplicidades.
-
 ---
 
 ## 3. Como Ler o Diagrama
@@ -364,37 +361,6 @@ Essa comparação documenta o refinamento e preserva a lista inicial como regist
 7. A assinatura torna-se **Ativa**, o pedido torna-se **Aprovado** e a confirmação apresenta protocolo e previsão da primeira entrega.
 
 As classes mostram os conceitos envolvidos nesse exemplo. A ordem das interações pertence ao cenário de uso e ao protótipo.
-
----
-
-## 10. Correspondência com o Enunciado
-
-| Parte do caso de uso | Elementos relacionados |
-| --- | --- |
-| Passos 1 a 4 e FA1: celular e validação | `Assinante.celular`; regra de validação descrita no caso de uso, sem classe para o código. |
-| Passos 5 e 6: apresentação e escolha do plano | `PlanoAssinatura`, `Assinatura` e associação “adota”. |
-| Passos 7 a 9: preferências alimentares | `PreferenciaAlimentar` e associação com `Assinante`. |
-| Passos 10 a 18 e FA2: escolha dos alimentos | `Cardapio`, `OpcaoCardapio`, `Pedido`, `ItemPedido` e restrições de compatibilidade e quantidade. |
-| Passo 19: composição completa do pedido | `Pedido` e seus `ItemPedido`, cada um relacionado a uma `OpcaoCardapio`. |
-| Passos 20 a 22: endereço | `EnderecoEntrega` e associação com `Assinatura`. |
-| Passos 23 a 28 e FA3: pagamento | `Assinatura.status`, `Pagamento` e `OperadoraCartao`. Os dados do cartão e as tentativas recusadas não são classes do modelo. |
-| Passo 29: atualização das situações | `Assinatura.status` e `Pedido.status`. |
-| Passos 30 a 32: protocolo e confirmação | `Assinatura.numeroProtocolo`, `previsaoPrimeiraEntrega` e informações relacionadas ao plano, ao pedido e ao endereço. |
-
----
-
-## 11. Hipóteses e Pontos a Detalhar
-
-- **Várias assinaturas por assinante:** adotou-se `0..*`, pois o enunciado não estabelece limite de contratações por pessoa.
-- **Uma contratação inicial por recorte:** os limites `0..1` de pedido e pagamento não representam toda a recorrência futura do serviço.
-- **Endereço por contratação:** cada objeto de endereço pertence a uma assinatura; não há uma agenda de endereços compartilhados.
-- **Cardápio com vigência:** as datas foram acrescentadas para expressar disponibilidade por período. A gestão de versões do cardápio não está detalhada.
-- **Compatibilidade por associações:** os vínculos entre opções, planos e preferências são decisões conceituais para representar a filtragem. A combinação de múltiplas preferências precisa de regras adicionais.
-- **Condições do plano:** quantidade e periodicidade estão no plano. Histórico de alterações e personalização por assinatura exigiriam detalhamento adicional.
-- **Contagem de refeições:** permanece em aberto a regra que relaciona unidades de pratos, acompanhamentos e sobremesas à quantidade de refeições contratada.
-- **Estados intermediários e tentativas:** o ciclo completo de situações, os registros de recusas e as cobranças recorrentes não foram especificados.
-
-**Base da modelagem:** enunciado do Projeto de Software do 2º semestre de 2026, cenário “Assinar Plano de Refeições”, incluindo o fluxo principal e os fluxos alternativos FA1, FA2 e FA3. As hipóteses acima distinguem as decisões de modelagem dos requisitos expressamente descritos.
 
 ---
 
