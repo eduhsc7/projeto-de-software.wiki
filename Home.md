@@ -22,4 +22,8 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 - [Diagrama de Classes de Domínio](https://github.com/eduhsc7/projeto-de-software/wiki/Diagrama-de-Classes-de-Dom%C3%ADnio)
 - [Vídeo Explicativo]()
 
+## Diagramas UML da implementação
+
+- [Diagramas de Sequência — PNG](https://github.com/eduhsc7/projeto-de-software/wiki/Diagramas-de-Sequencia)
+
 ## Repositório
