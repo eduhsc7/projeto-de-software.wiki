@@ -1,0 +1,143 @@
+@startuml
+title Minha Refeição — Diagrama de Classes de Domínio
+caption Contratação inicial de um plano de refeições • Revisão de 15/10/2026
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F5F9FD
+skinparam classHeaderBackgroundColor #DFEBF7
+skinparam classBorderColor #48637C
+skinparam ArrowColor #41586E
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.3
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam dpi 160
+hide empty methods
+hide circle
+
+class Assinante {
+  celular: Texto
+}
+class CodigoConfirmacao {
+  valor: Texto
+  dataHoraEmissao: DataHora
+  tentativasInvalidas: Inteiro = 0 {0..3}
+  situacao: SituacaoCodigo
+}
+class PreferenciaAlimentar {
+  descricao: Texto
+}
+class PlanoAssinatura {
+  nome: Texto
+  quantidadeRefeicoes: Inteiro {> 0}
+  periodicidadeEntrega: Texto
+  valor: Dinheiro
+}
+class Assinatura {
+  status: SituacaoAssinatura
+  valorContratado: Dinheiro
+  numeroProtocolo: Texto [0..1]
+  previsaoPrimeiraEntrega: Data [0..1]
+}
+class EnderecoEntrega {
+  logradouro: Texto
+  numero: Texto
+  complemento: Texto [0..1]
+  bairro: Texto
+  cidade: Texto
+  uf: Texto
+  cep: Texto
+}
+class Pedido {
+  status: SituacaoPedido
+}
+class ItemPedido {
+  quantidade: Inteiro {> 0}
+}
+class Cardapio {
+  inicioVigencia: Data
+  fimVigencia: Data
+}
+class ItemCardapio
+class OpcaoCardapio {
+  nome: Texto
+  categoria: CategoriaAlimento
+}
+class Pagamento {
+  valor: Dinheiro
+  dataHoraSolicitacao: DataHora
+  dataHoraConfirmacao: DataHora [0..1]
+  situacao: SituacaoPagamento
+}
+class OperadoraCartao {
+  nome: Texto
+}
+
+together {
+  enum SituacaoCodigo <<enumeration>> {
+    PENDENTE
+    VALIDADO
+    BLOQUEADO
+    SUBSTITUIDO
+  }
+  enum SituacaoAssinatura <<enumeration>> {
+    EM_PREENCHIMENTO
+    AGUARDANDO_PAGAMENTO
+    ATIVA
+  }
+  enum SituacaoPedido <<enumeration>> {
+    EM_MONTAGEM
+    APROVADO
+  }
+  enum SituacaoPagamento <<enumeration>> {
+    EM_ANALISE
+    AUTORIZADO
+    RECUSADO
+  }
+  enum CategoriaAlimento <<enumeration>> {
+    PRATO_PRINCIPAL
+    ACOMPANHAMENTO
+    SOBREMESA
+  }
+}
+
+Assinante "1" -left- "0..*" CodigoConfirmacao : recebe >
+Assinante "1" -down- "0..*" Assinatura : realiza >
+Assinante "0..*" -right- "0..*" PreferenciaAlimentar : declara >
+Assinatura "0..*" -right- "1" PlanoAssinatura : refere-se a >
+Assinatura "0..*" -left- "0..1" EnderecoEntrega : utiliza >
+Assinatura "1" -down- "1\npedidoInicial" Pedido : origina >
+Assinatura "1" -down- "0..*" Pagamento : registra >
+OperadoraCartao "1" -left- "0..*" Pagamento : analisa >
+Pedido "1" *-down- "0..*" ItemPedido : contém >
+ItemPedido "0..*" -right- "1" ItemCardapio : seleciona >
+Cardapio "1" *-down- "1..*" ItemCardapio : contém >
+ItemCardapio "0..*" -right- "1" OpcaoCardapio : oferece >
+PlanoAssinatura "0..*" -down- "1..*" OpcaoCardapio : permite >
+OpcaoCardapio "0..*" -up- "0..*" PreferenciaAlimentar : atende a >
+
+' Ligações ocultas organizam somente a apresentação; não são relações do domínio.
+ItemPedido -[hidden]down- SituacaoCodigo
+SituacaoCodigo -[hidden]right- SituacaoAssinatura
+SituacaoAssinatura -[hidden]right- SituacaoPedido
+SituacaoPedido -[hidden]right- SituacaoPagamento
+SituacaoPagamento -[hidden]right- CategoriaAlimento
+
+legend bottom left
+  <b>Restrições que complementam as multiplicidades</b>
+  R1. Três tentativas inválidas bloqueiam o código. Um novo código começa com zero tentativas.
+  R2. No máximo um código PENDENTE por assinante; reenviar substitui o código ainda pendente.
+  R3. A assinatura e seu pedido inicial vazio são criados juntos após a confirmação do plano.
+  R4. ATIVA exige endereço, pedido APROVADO, um pagamento AUTORIZADO, protocolo e previsão.
+  R5. No máximo um pagamento AUTORIZADO por assinatura neste recorte inicial; recusas são preservadas.
+  R6. Pedido APROVADO exige itens, quantidades válidas e opções compatíveis com plano e preferências.
+  R7. O par (Cardapio, OpcaoCardapio) é único em ItemCardapio; a seleção usa um cardápio vigente.
+
+  Losango preenchido: composição. Triângulo junto ao verbo: sentido de leitura, sem indicar navegabilidade.
+  Texto, Inteiro, Dinheiro, Data e DataHora são tipos conceituais. [0..1] indica atributo opcional.
+endlegend
+@enduml
