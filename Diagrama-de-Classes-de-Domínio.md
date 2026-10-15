@@ -2,30 +2,23 @@
 
 ## Serviço de Assinatura de Marmitas — Minha Refeição
 
-Modelo conceitual do cenário **“Assinar Plano de Refeições”**, revisado em **15/10/2026** conforme a avaliação. Abrange a validação do celular, a contratação inicial, as preferências, a seleção de alimentos, o endereço e as tentativas de pagamento, incluindo recusas.
+Modelo conceitual do cenário **“Assinar Plano de Refeições”** da plataforma **Minha Refeição**. Representa a validação do celular, a contratação de um plano, as preferências alimentares, a seleção de alimentos, o endereço de entrega e as tentativas de pagamento, incluindo recusas.
 
 O conteúdo complementa a [Lista de Classes Candidatas](https://github.com/eduhsc7/projeto-de-software/wiki/Lista-de-Classes-Candidatas) e o [Protótipo — Diagrama de Telas](https://github.com/eduhsc7/projeto-de-software/wiki/Prot%C3%B3tipo-%E2%80%90-Diagrama-de-Telas).
 
-**Nível e escopo:** classes de domínio, com atributos, associações e restrições de negócio. O recorte continua sendo a contratação e seu **pedido inicial**. A geração de pedidos recorrentes, as cobranças futuras, os cancelamentos e os estornos não são especificados aqui. Não há métodos de implementação, controladores ou tabelas de banco de dados.
+**Nível e escopo:** classes de domínio, com atributos, associações e restrições de negócio. O recorte abrange a contratação e seu **pedido inicial**, incluindo etapas ainda incompletas. A geração de pedidos recorrentes, as cobranças futuras, os cancelamentos e os estornos estão fora deste escopo. Não há métodos de implementação, controladores ou tabelas de banco de dados.
 
-## Diagrama revisado
+## Diagrama
 
 ![Diagrama de classes de domínio de Minha Refeição](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.png)
 
 [Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.png) · [Versão vetorial SVG](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.svg) · [Fonte editável PlantUML](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.puml)
 
-## Correções realizadas
+## Visão geral
 
-| Ponto da avaliação | Alteração |
-| --- | --- |
-| Ausência de `CodigoConfirmacao` | Incluída a classe, ligada ao assinante, com valor, emissão, contador de tentativas inválidas e situação. |
-| Atributos da validação | Incluídos `tentativasInvalidas: Inteiro = 0 {0..3}` e estados que distinguem código pendente, validado, bloqueado ou substituído. |
-| `Assinatura — Pedido` opcional | Passou a **1 para 1**, com o papel `pedidoInicial`. A assinatura e o pedido inicial em montagem passam a existir juntos após a confirmação do plano, como decisão explícita de modelagem. |
-| Novas tentativas de pagamento | Uma assinatura registra **0..*** pagamentos solicitados. Cada instância representa uma tentativa, inclusive recusada. No máximo uma pode ser autorizada neste recorte inicial. |
-| Nomes de associações | Verbos descrevem o vínculo de negócio. A operadora **analisa** o pagamento, pois pode autorizar ou recusar; a assinatura **utiliza** um endereço. |
-| Composição de endereço | Substituída por **associação simples**. O modelo não presume cópia exclusiva nem destruição do endereço junto da assinatura. |
-| Estrutura do cardápio | Incluído `ItemCardapio`: `Cardapio` compõe suas entradas, e cada entrada oferece uma `OpcaoCardapio` reutilizável. `ItemPedido` seleciona essa entrada. |
-| Clareza UML | Multiplicidades nas duas pontas, losangos apenas em composições justificadas, tipos enumerados explícitos e restrições que complementam os limites estruturais. |
+O **Assinante** valida seu celular com um **CodigoConfirmacao** e escolhe um **PlanoAssinatura**. A contratação é representada por uma **Assinatura**, que possui um **Pedido** inicial. As preferências alimentares e o plano determinam quais opções do cardápio podem ser selecionadas.
+
+Cada **ItemPedido** registra a quantidade escolhida de uma entrada do cardápio. O **ItemCardapio** identifica a oferta de uma **OpcaoCardapio** em um **Cardapio** específico. A assinatura utiliza um **EnderecoEntrega** e registra solicitações de **Pagamento**, analisadas pela **OperadoraCartao**.
 
 ## Classes e atributos
 
@@ -82,19 +75,19 @@ O pequeno triângulo junto ao nome da associação indica **sentido de leitura**
 
 O mínimo zero nas preferências permite representar o momento anterior ao preenchimento; não autoriza ignorar essa etapa. Os mínimos de uma entrada por cardápio e de uma opção por plano representam ofertas publicadas, não cadastros vazios em preparação.
 
-### Por que o pedido inicial passou a ser obrigatório?
+### Pedido inicial
 
-A revisão adota uma regra de criação explícita: ao confirmar o plano, são criados a `Assinatura` em `EM_PREENCHIMENTO` e seu `Pedido` inicial em `EM_MONTAGEM`, ainda sem itens. Assim, a relação é **1 para 1** em todo o ciclo representado. Não se pressupõe que o pedido já esteja aprovado ou completo.
+Ao confirmar o plano, são criados a `Assinatura` em `EM_PREENCHIMENTO` e seu `Pedido` inicial em `EM_MONTAGEM`, ainda sem itens. Essa decisão de modelagem fundamenta a relação **1 para 1** em todo o ciclo representado. A existência do pedido não significa que ele já esteja aprovado ou completo.
 
-Isso resolve a obrigatoriedade estrutural sem transformar o diagrama em um modelo de entregas recorrentes. Uma futura ampliação para vários pedidos por assinatura exigiria detalhar os ciclos, a geração desses pedidos e suas cobranças; o fluxo inicial não basta para definir essas regras.
+A relação corresponde ao pedido da contratação inicial. O cenário não define os ciclos de geração de pedidos recorrentes nem suas cobranças.
 
 ## Composição, endereço e contexto da oferta
 
-**Pedido — ItemPedido:** o losango preenchido permanece em `Pedido`. A seleção com sua quantidade só existe como parte desse pedido. Destruir conceitualmente o pedido destrói seus itens ainda contidos, mas não as opções selecionadas.
+**Pedido — ItemPedido:** o losango preenchido fica em `Pedido`. A seleção com sua quantidade só existe como parte desse pedido. Destruir conceitualmente o pedido destrói seus itens ainda contidos, mas não as opções selecionadas.
 
-**Assinatura — EnderecoEntrega:** agora é associação simples. O enunciado pede um endereço para entrega, mas não estabelece cópia exclusiva nem dependência de destruição. O vínculo admite reutilização do endereço em outras assinaturas. Cancelar ou remover uma assinatura não implica eliminar o endereço. A política de alteração e preservação histórica dos dados de entrega precisa ser detalhada se o escopo incluir edições posteriores.
+**Assinatura — EnderecoEntrega:** é uma associação simples. O endereço pode ser utilizado por várias assinaturas, sem depender da existência de uma delas. Cancelar ou remover uma assinatura não implica eliminar o endereço. O cenário não define a política de edição posterior e preservação histórica dos dados de entrega.
 
-**Cardapio — ItemCardapio — OpcaoCardapio:** o losango preenchido fica em `Cardapio`, apontando para sua entrada exclusiva. A opção continua independente e pode aparecer em vários cardápios. `ItemCardapio` é uma classe explícita que materializa o vínculo de oferta; o desenho não utiliza a notação de classe associativa UML.
+**Cardapio — ItemCardapio — OpcaoCardapio:** o losango preenchido fica em `Cardapio`, apontando para sua entrada exclusiva. A opção possui existência independente e pode aparecer em vários cardápios. `ItemCardapio` é uma classe explícita que materializa o vínculo de oferta; o desenho não utiliza a notação de classe associativa UML.
 
 O par **(cardápio, opção)** é único: uma opção não aparece duas vezes no mesmo cardápio. `ItemPedido` referencia a entrada escolhida; sua opção é obtida por essa entrada, evitando uma associação direta redundante que poderia apontar para outra opção.
 
@@ -110,7 +103,7 @@ Retirar um cardápio de vigência não destrói suas entradas nem suas opções.
 4. O novo código possui contador próprio; não reabre o bloqueado. Há no máximo um código `PENDENTE` por assinante. Se houver reenvio antes do bloqueio, o código ainda pendente passa a `SUBSTITUIDO` — decisão de modelagem para evitar códigos concorrentes válidos.
 5. Um código validado, bloqueado ou substituído não pode ser reutilizado. A relação com o assinante é independente da assinatura, pois a validação antecede a escolha do plano.
 
-O limite de três erros vem do fluxo alternativo documentado. Emissão, situação e regra de substituição tornam essa regra representável no modelo. Não foi inventado prazo de expiração ou tamanho fixo do código.
+O limite de três erros corresponde ao fluxo alternativo de código inválido. A emissão, a situação e a substituição de códigos pendentes expressam o controle da validação. O cenário não define prazo de expiração ou tamanho fixo do código.
 
 ### Seleção de alimentos — FA2
 
@@ -120,7 +113,7 @@ Para um pedido `APROVADO`, são obrigatórios pelo menos um item e uma seleção
 
 Disponibilidade no cardápio, permissão do plano e compatibilidade alimentar são condições distintas. No FA2, uma quantidade incompatível exige ajuste antes da aprovação.
 
-**Ponto em aberto preservado:** o enunciado não define como pratos, acompanhamentos e sobremesas se combinam para contar uma refeição. Por isso, não se impõe que a soma das quantidades de todos os itens seja igual à quantidade de refeições contratada.
+**Contagem de refeições:** o enunciado não define como pratos, acompanhamentos e sobremesas se combinam para contar uma refeição. Por isso, não se impõe que a soma das quantidades de todos os itens seja igual à quantidade de refeições contratada.
 
 ### Endereço e pagamento — FA3
 
@@ -145,12 +138,12 @@ Uma assinatura **ATIVA** exige, simultaneamente:
 
 `PlanoAssinatura.valor`, `Assinatura.valorContratado` e `Pagamento.valor` distinguem o preço da oferta, o valor da contratação e o valor solicitado à operadora. Sem descontos ou acréscimos definidos neste escopo, a tentativa de pagamento inicial usa o valor contratado.
 
-## Refinamento e limites
+## Conceitos e premissas do modelo
 
-`CodigoConfirmacao` passa a ser aceito da lista original de candidatas, pois seu estado e suas tentativas são relevantes ao domínio avaliado. `ItemPedido` continua registrando a quantidade selecionada. `ItemCardapio` é acrescentado para representar a oferta de uma opção em um cardápio específico.
+`CodigoConfirmacao` representa o código emitido e o controle de suas tentativas. `ItemPedido` registra a quantidade selecionada dentro de um pedido. `ItemCardapio` representa a oferta de uma opção em um cardápio específico.
 
-`Protocolo` permanece como `Assinatura.numeroProtocolo`. `PratoPrincipal`, `Acompanhamento` e `Sobremesa` continuam representados por categorias de `OpcaoCardapio`. `OperadoraCartaoCredito` continua com o nome abreviado `OperadoraCartao`. `CartaoCredito` não ganha uma classe de cadastro, pois o cenário descreve seu uso para solicitar autorização, sem exigir gerenciamento de cartões.
+O protocolo é um atributo de `Assinatura`: `numeroProtocolo`. Pratos principais, acompanhamentos e sobremesas são categorias de `OpcaoCardapio`, pois compartilham os atributos necessários neste escopo. `OperadoraCartao` representa a operadora de cartão de crédito. O cenário descreve o uso do cartão para solicitar autorização, sem exigir um cadastro para gerenciamento de cartões.
 
-São decisões de modelagem declaradas: a criação conjunta da assinatura e do pedido inicial, os estados intermediários, a vigência do cardápio, a preservação das tentativas, a entrada exclusiva no cardápio, o limite de uma análise de pagamento por vez e a substituição de códigos pendentes. Os detalhes de recorrência, edição posterior de endereços e composição de uma refeição continuam pendentes de requisitos específicos.
+São decisões de modelagem: a criação conjunta da assinatura e do pedido inicial, os estados intermediários, a vigência do cardápio, a preservação das tentativas, a entrada exclusiva no cardápio, o limite de uma análise de pagamento por vez e a substituição de códigos pendentes. Os detalhes de recorrência, edição posterior de endereços e composição de uma refeição dependem de requisitos específicos.
 
 [← Voltar à página inicial](https://github.com/eduhsc7/projeto-de-software/wiki)

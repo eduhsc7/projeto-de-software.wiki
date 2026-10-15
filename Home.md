@@ -26,4 +26,8 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 
 - [Diagramas de Sequência — PNG](https://github.com/eduhsc7/projeto-de-software/wiki/Diagramas-de-Sequencia)
 
+## Documentação do projeto
+
+- [Notas de Atualização](https://github.com/eduhsc7/projeto-de-software/wiki/Notas-de-Atualizacao)
+
 ## Repositório

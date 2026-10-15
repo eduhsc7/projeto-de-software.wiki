@@ -1,6 +1,6 @@
 @startuml
 title Minha Refeição — Diagrama de Classes de Domínio
-caption Contratação inicial de um plano de refeições • Revisão de 15/10/2026
+caption Contratação inicial de um plano de refeições
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 15
