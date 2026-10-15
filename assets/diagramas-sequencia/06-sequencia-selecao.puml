@@ -1,0 +1,83 @@
+@startuml
+!include estilo.puml
+title Sequência 2 | plano, seleção e endereço
+autonumber
+actor "Usuário" as U
+boundary "telas de seleção\ne endereço" as T
+control "controle:\nAssinaturaController" as C
+entity "assinante:\nAssinante" as A
+entity "cardapio:\nCardapio" as CA
+note over U,CA : Precondição: celular validado na sequência 1.
+
+group Escolha e confirmação do plano
+  C -> T : apresentar ofertas de PlanoAssinatura
+  T -> U : exibir quantidade de refeições, periodicidade e valor
+  U -> T : escolher e confirmar plano
+  T -> C : confirmar plano selecionado
+  group Criação conjunta da contratação e do pedido inicial
+    create entity "assinatura:\nAssinatura" as AS
+    C -> AS : <<create>> assinante, plano, valorContratado,\nstatus = EM_PREENCHIMENTO
+    create entity "pedidoInicial:\nPedido" as P
+    C -> P : <<create>> assinatura, status = EM_MONTAGEM
+    C -> AS : vincular exatamente um pedido inicial
+  end
+end
+
+group Preferências e seleção de alimentos
+  C -> T : solicitar preferências alimentares
+  T -> U : apresentar preferências
+  U -> T : informar preferências
+  T -> C : preferências selecionadas
+  C -> A : registrar vínculos com PreferenciaAlimentar
+  loop até obter seleção válida e confirmada
+    C -> CA : consultar ofertas vigentes(plano, preferências)
+    CA --> C : entradas elegíveis: ItemCardapio [0..*]
+    note right of CA
+      Cada ItemCardapio oferece uma OpcaoCardapio.
+      Considerar vigência, opções permitidas pelo plano
+      e compatibilidade com as preferências.
+    end note
+    C -> T : apresentar opções por CategoriaAlimento
+    T -> U : pratos principais, acompanhamentos e sobremesas
+    U -> T : selecionar entradas e quantidades
+    T -> C : seleção de ItemCardapio com quantidade
+    C -> C : validar seleção não vazia, ofertas, quantidades positivas\ne compatibilidade com o limite do plano
+    alt seleção incompatível ou quantidade inválida — FA2
+      C -> T : informar critério e limite aplicável
+      T -> U : solicitar ajuste da seleção
+    else seleção válida
+      C -> P : compor seleção do pedido
+      P -> P : sincronizar ItemPedido com a seleção atual:\ncriar ou atualizar os selecionados; remover os desmarcados
+      note right of P
+        Cada ItemPedido pertence a este Pedido
+        e seleciona exatamente um ItemCardapio.
+        Mesma entrada: um item com quantidade consolidada.
+      end note
+      P --> C : resumo dos itens e quantidades
+      C -> T : apresentar resumo
+      T -> U : solicitar confirmação
+      U -> T : confirmar ou ajustar seleção
+      T -> C : decisão sobre o resumo
+    end
+  end
+end
+
+group Endereço e preparação do pagamento
+  T -> U : solicitar endereço de entrega
+  U -> T : informar endereço
+  T -> C : dados do endereço
+  ref over C,AS : Identificar ou registrar EnderecoEntrega\n(obter a referência do endereço informado)
+  C -> AS : associar EnderecoEntrega
+  C -> AS : registrar previsaoPrimeiraEntrega
+  C -> AS : definir status = AGUARDANDO_PAGAMENTO
+  C -> T : apresentar endereço, previsão e próxima etapa
+  T -> U : exibir Aguardando Pagamento
+end
+
+note over AS,P
+  Assinatura com um pedido inicial e um endereço.
+  Pedido em EM_MONTAGEM, com seleção válida e confirmada.
+  Somar pratos, acompanhamentos e sobremesas não define automaticamente o número de refeições.
+end note
+ref over U,C : Sequência 3 — pagamento e confirmação
+@enduml

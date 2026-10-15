@@ -1,0 +1,64 @@
+@startuml
+!include estilo.puml
+title Sequência 3 | pagamento e confirmação da assinatura
+autonumber
+actor "Usuário" as U
+boundary "telas de pagamento\ne confirmação" as T
+control "controle:\nAssinaturaController" as C
+entity "assinatura:\nAssinatura" as AS
+entity "pedidoInicial:\nPedido" as P
+participant "operadora:\nOperadoraCartao" as O
+
+note over U,O
+  Precondição: Assinatura AGUARDANDO_PAGAMENTO, com endereço e previsão registrados.
+  Pedido inicial em EM_MONTAGEM, com seleção válida e confirmada na sequência 2.
+end note
+
+loop enquanto não houver pagamento autorizado e o usuário quiser prosseguir
+  T -> U : apresentar valor contratado e solicitar dados do cartão
+  U -> T : informar dados e finalizar pagamento
+  T -> C : solicitar pagamento da assinatura
+  C -> AS : conferir ausência de pagamento EM_ANALISE ou AUTORIZADO
+  AS --> C : nova tentativa permitida
+  create entity "pagamentoDaTentativa:\nPagamento" as PG
+  C -> PG : <<create>> valorContratado, dataHoraSolicitacao,\nsituacao = EM_ANALISE
+  C -> AS : vincular esta tentativa de Pagamento
+  C -> PG : vincular OperadoraCartao responsável
+  C -> O : solicitar autorização(valorContratado, dados do cartão)
+  activate O
+  O --> C : resultado da análise
+  deactivate O
+
+  alt pagamento autorizado
+    C -> PG : definir AUTORIZADO e dataHoraConfirmacao
+    group Confirmação da contratação
+      C -> P : definir status = APROVADO
+      C -> C : gerar número de protocolo
+      C -> AS : registrar protocolo e confirmar previsão da entrega
+      C -> AS : definir status = ATIVA
+    end
+    C -> T : apresentar confirmação da assinatura
+    T -> U : plano, itens e quantidades, periodicidade, endereço,\nprevisão da primeira entrega e protocolo
+  else pagamento recusado — FA3
+    C -> PG : definir situacao = RECUSADO
+    note over AS,PG
+      Preservar esta tentativa recusada.
+      Assinatura continua AGUARDANDO_PAGAMENTO;
+      pedido inicial continua EM_MONTAGEM.
+    end note
+    C -> T : informar recusa e opções para continuar
+    T -> U : tentar novamente, usar outro cartão ou encerrar
+    U -> T : escolher como prosseguir
+    T -> C : continuar / encerrar
+    opt usuário escolhe encerrar
+      C -> T : encerrar fluxo sem ativar assinatura
+    end
+  end
+end
+
+note over AS,PG
+  Cada iteração cria um Pagamento distinto; recusas não são sobrescritas.
+  No máximo uma tentativa EM_ANALISE e uma AUTORIZADA por assinatura.
+  A autorização encerra a cobrança inicial; o pedido e a assinatura já existiam.
+end note
+@enduml

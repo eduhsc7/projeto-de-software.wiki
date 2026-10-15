@@ -6,13 +6,15 @@ Esta página apresenta o **Storyboard do Fluxo Principal** do cenário de uso **
 
 O fluxo apresentado corresponde ao **caminho feliz**, considerando que todas as etapas são concluídas com sucesso: o código de confirmação é válido, a quantidade de refeições selecionada permanece dentro do limite do plano e o pagamento é autorizado.
 
+Os fluxos alternativos de código inválido, seleção incompatível e pagamento recusado são apresentados nos [Diagramas de Sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Diagramas-de-Sequencia).
+
 ---
 
 ## PowerPoint da Entrega
 
 O protótipo completo da sequência de telas está disponível no arquivo PowerPoint abaixo:
 
-[📎 Baixar PowerPoint da Entrega 1](https://github.com/eduhsc7/projeto-de-software/blob/main/prototipo_e_classes_candidatas.pptx)
+[📎 Baixar PowerPoint da Entrega 1](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/prototipo-e-classes-candidatas.pptx)
 
 ---
 
@@ -20,7 +22,9 @@ O protótipo completo da sequência de telas está disponível no arquivo PowerP
 
 A sequência resumida do caminho feliz é:
 
-<img width="1352" height="458" alt="image" src="https://github.com/user-attachments/assets/6f985667-9d83-428c-b192-aa1802d67eeb" />
+<img width="1352" height="458" alt="image" src="https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/navegacao-geral.png" />
+
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/navegacao-geral.png)
 
 **01. Celular**  
 ↓  
@@ -58,6 +62,8 @@ O sistema utiliza o número informado para enviar um código de confirmação po
 
 <img width="312" height="577" alt="image" src="https://github.com/user-attachments/assets/62c68e8c-3150-499d-b516-41580cd889e6" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/62c68e8c-3150-499d-b516-41580cd889e6)
+
 ---
 
 # 2. Validar SMS
@@ -70,6 +76,8 @@ O sistema verifica o código informado.
 
 <img width="304" height="573" alt="image" src="https://github.com/user-attachments/assets/9a4c09e4-c7d7-4798-bac4-cd17a4a2870a" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/9a4c09e4-c7d7-4798-bac4-cd17a4a2870a)
+
 ---
 
 # 3. Código validado
@@ -81,6 +89,8 @@ A escolha do plano de assinatura é então liberada.
 **Ação do usuário:** selecionar **“Continuar”**.
 
 <img width="309" height="576" alt="image" src="https://github.com/user-attachments/assets/a98363de-06a2-4b55-a76c-eeff0136e620" />
+
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/a98363de-06a2-4b55-a76c-eeff0136e620)
 
 ---
 
@@ -100,6 +110,8 @@ Cada plano apresenta informações relacionadas à quantidade de refeições, pe
 
 <img width="315" height="575" alt="image" src="https://github.com/user-attachments/assets/3e576219-2012-4765-a58d-01025b9e3264" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/3e576219-2012-4765-a58d-01025b9e3264)
+
 ---
 
 # 5. Confirmar plano
@@ -114,7 +126,11 @@ No protótipo, o plano selecionado apresenta:
 
 **Ação do usuário:** verificar as informações e selecionar **“Confirmar”**.
 
+A confirmação do plano cria a assinatura em **Em Preenchimento** e seu pedido inicial em **Em Montagem**. O pedido recebe os itens nas etapas de seleção.
+
 <img width="315" height="575" alt="image" src="https://github.com/user-attachments/assets/43888e95-2267-46e7-a59b-2f95dbd9c8b1" />
+
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/43888e95-2267-46e7-a59b-2f95dbd9c8b1)
 
 ---
 
@@ -134,17 +150,21 @@ As opções apresentadas posteriormente devem considerar o plano contratado e as
 
 <img width="313" height="576" alt="image" src="https://github.com/user-attachments/assets/c569e73d-d9c4-4917-b44a-f8879a5acddb" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/c569e73d-d9c4-4917-b44a-f8879a5acddb)
+
 ---
 
 # 7. Pratos principais
 
 O sistema apresenta os pratos principais disponíveis e compatíveis com o plano e as preferências alimentares do assinante.
 
-O assinante seleciona os pratos principais que deseja receber.
+O assinante seleciona os pratos principais que deseja receber. A indicação de opções selecionadas descreve a escolha dos pratos; a quantidade de refeições depende da composição prevista pelo plano.
 
 **Ação do usuário:** selecionar os pratos desejados e escolher **“Adicionar pratos”**.
 
-<img width="308" height="576" alt="image" src="https://github.com/user-attachments/assets/646b0dd6-f3aa-4217-a97d-b88877c9abbd" />
+<img width="308" height="576" alt="image" src="https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/tela-07-pratos.png" />
+
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/tela-07-pratos.png)
 
 ---
 
@@ -157,6 +177,8 @@ O assinante seleciona os acompanhamentos desejados.
 **Ação do usuário:** selecionar os acompanhamentos e escolher **“Adicionar acomp.”**.
 
 <img width="304" height="573" alt="image" src="https://github.com/user-attachments/assets/e818101d-b5f7-49da-8cd6-e9625756cb61" />
+
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/e818101d-b5f7-49da-8cd6-e9625756cb61)
 
 ---
 
@@ -171,6 +193,8 @@ Neste caminho feliz, a quantidade selecionada permanece compatível com o limite
 **Ação do usuário:** selecionar as sobremesas e escolher **“Adicionar sobremesas”**.
 
 <img width="307" height="578" alt="image" src="https://github.com/user-attachments/assets/6f96f13b-b109-4a73-903b-d6445a545ed6" />
+
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/6f96f13b-b109-4a73-903b-d6445a545ed6)
 
 ---
 
@@ -192,6 +216,8 @@ O resumo apresenta informações como:
 
 <img width="305" height="570" alt="image" src="https://github.com/user-attachments/assets/cf39be74-ad28-4270-8cf7-999cc5251c6d" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/cf39be74-ad28-4270-8cf7-999cc5251c6d)
+
 ---
 
 # 11. Endereço de entrega
@@ -211,6 +237,8 @@ Também é apresentada a previsão da primeira entrega.
 
 <img width="307" height="571" alt="image" src="https://github.com/user-attachments/assets/5857159d-9551-4abf-ab19-aa4d307affa3" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/5857159d-9551-4abf-ab19-aa4d307affa3)
+
 ---
 
 # 12. Aguardando pagamento
@@ -225,7 +253,9 @@ O sistema informa que a próxima etapa será o preenchimento dos dados de pagame
 
 **Ação do usuário:** selecionar **“Ir para pagamento”**.
 
-<img width="320" height="575" alt="image" src="https://github.com/user-attachments/assets/6c81f737-68c0-4caf-8192-994dc8e9a460" />
+<img width="320" height="575" alt="image" src="https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/tela-12-aguardando-pagamento.png" />
+
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/tela-12-aguardando-pagamento.png)
 
 ---
 
@@ -245,6 +275,8 @@ Neste momento, o status da assinatura permanece como **Aguardando Pagamento**.
 
 <img width="320" height="575" alt="image" src="https://github.com/user-attachments/assets/6c81f737-68c0-4caf-8192-994dc8e9a460" />
 
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/6c81f737-68c0-4caf-8192-994dc8e9a460)
+
 ---
 
 # 14. Autorização
@@ -253,13 +285,15 @@ O sistema solicita a autorização do pagamento à operadora do cartão de créd
 
 No caminho feliz, a operadora confirma o pagamento.
 
-O sistema registra o pagamento realizado.
+Cada solicitação de autorização possui um registro de pagamento ligado à assinatura e à operadora. No caminho feliz, esse registro fica **Autorizado**, com a data e a hora da confirmação.
 
 **Resultado da etapa:** pagamento confirmado e registrado.
 
 **Ação:** o sistema atualiza os status da assinatura e do pedido.
 
 <img width="323" height="578" alt="image" src="https://github.com/user-attachments/assets/ffa574e8-9e6d-4728-b46e-44d1044e59a6" />
+
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/ffa574e8-9e6d-4728-b46e-44d1044e59a6)
 
 ---
 
@@ -291,6 +325,8 @@ A confirmação apresenta informações relacionadas a:
 **Ação do usuário:** selecionar **“Encerrar”**.
 
 <img width="320" height="576" alt="image" src="https://github.com/user-attachments/assets/a637c6bd-5dbb-42a0-8feb-6a08a7a38e8e" />
+
+[Abrir PNG em tamanho original](https://github.com/user-attachments/assets/a637c6bd-5dbb-42a0-8feb-6a08a7a38e8e)
 
 ---
 

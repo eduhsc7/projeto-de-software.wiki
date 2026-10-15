@@ -1,5 +1,42 @@
 # Notas de Atualização
 
+## Patch 2026.10.15.1 — Diagramas em sincronia
+
+A jornada de contratação passa a usar as mesmas regras em todas as suas visões. Este patch abrange os diagramas da wiki, o storyboard, sua apresentação e os textos de apoio.
+
+### Ajustes de regras
+
+- **Sequências no nível do cenário.** Os três diagramas deixam de retratar o comportamento da implementação Java de outubro e passam a representar interações conceituais coerentes com o domínio. A página identifica esse nível; o código da aplicação não foi alterado.
+- **Validação do celular — FA1.** Saída na primeira falha substituída por controle de três erros por código, bloqueio, reenvio, substituição do código pendente e emissão de uma nova instância com contador próprio.
+- **Assinatura e pedido no momento certo.** Ambos são criados na confirmação do plano, antes do pagamento, em `EM_PREENCHIMENTO` e `EM_MONTAGEM`.
+- **Seleção com contexto — FA2.** Entram preferências, vigência do cardápio, `ItemCardapio`, opções permitidas pelo plano, quantidades positivas e seleção não vazia. O resumo pode ser ajustado; itens desmarcados são removidos e quantidades da mesma entrada são consolidadas.
+- **Endereço e previsão.** A sequência associa o endereço e registra a previsão da primeira entrega antes de colocar a assinatura em `AGUARDANDO_PAGAMENTO`.
+- **Pagamento com novas tentativas — FA3.** Cada solicitação gera um `Pagamento` próprio, analisado pela operadora. Recusas são preservadas e permitem nova tentativa ou desistência. A autorização aprova o pedido, ativa a assinatura e permite apresentar protocolo e previsão.
+
+### Correções no storyboard
+
+- **Navegação conectada:** a seta entre “06 Acompanhamentos” e “07 Sobremesas” alcança a etapa seguinte.
+- **Pratos sem contagem ambígua:** “3 de 5 refeições selecionadas” dá lugar a “3 opções de pratos selecionadas”. A regra de composição de uma refeição continua dependendo do enunciado.
+- **Tela 12 recuperada:** “Aguardando pagamento” usa seu quadro próprio, com endereço armazenado, status e botão “Ir para pagamento”. A tela 13 mantém o formulário de cartão.
+- **PowerPoint em conjunto:** a apresentação disponível na wiki contém as mesmas correções de seta e texto. Seus oito slides, a sequência das quinze telas e o estilo original foram preservados.
+- **Explicações das telas:** a confirmação do plano explicita a criação de assinatura e pedido; a autorização descreve o registro da tentativa. A página aponta para os fluxos alternativos nas sequências.
+
+### Interface e documentação
+
+- **Uma opção por imagem:** abaixo dos diagramas e telas fica somente **“Abrir PNG em tamanho original”**. Os links de SVG e fonte foram retirados da página do domínio. Os arquivos editáveis permanecem como recursos de manutenção da wiki.
+- **Formato preservado:** continuam os três PNGs de sequência, com a mesma divisão de fases, numeração, cores, linhas de vida e fragmentos UML. O texto das mensagens foi distribuído para melhorar a leitura.
+- **Classes candidatas contextualizadas:** a lista de conceitos foi preservada e recebeu uma correspondência com classes, atributos, categorias e conceitos fora do escopo do domínio.
+- **Navegação da wiki:** o link de classes candidatas foi preenchido, o título “Diagramas UML” acompanha o nível das sequências e a seção do repositório ganhou seu destino. O item de vídeo foi mantido como texto, sem link vazio.
+- **Histórico em seu lugar:** as páginas dos diagramas apresentam o modelo e sua explicação; o relato desta sincronização fica nestas notas.
+
+### Limitações conhecidas
+
+- A implementação Java precisa de trabalho próprio para realizar todas as interações conceituais. Este patch não modifica nem testa o código da aplicação.
+- As telas mostram o caminho feliz. Reenvio de código, ajustes de seleção e recusas são tratados pelos fragmentos alternativos das sequências.
+- Recorrência, prazo e tamanho do código e composição exata de uma refeição dependem de requisitos específicos; não foram inventadas regras para esses pontos.
+
+---
+
 ## Patch 2026.10.15 — Domínio da Minha Refeição
 
 Novos conceitos chegam ao domínio da Minha Refeição: validação do celular com controle de tentativas, pagamentos com histórico e ofertas vinculadas aos cardápios. Este patch reúne as mudanças no **diagrama de classes de domínio e em sua documentação**.
@@ -22,7 +59,7 @@ Novos conceitos chegam ao domínio da Minha Refeição: validação do celular c
 
 - **Associações com leitura mais precisa.** A operadora agora **analisa** o pagamento, pois pode autorizar ou recusar. A assinatura **utiliza** um endereço. Os nomes, o sentido de leitura e as multiplicidades aparecem no desenho.
 - **Enumerações identificadas.** As cinco enumerações estão marcadas com `«enumeration»`, distinguindo seus valores das classes do domínio. A legenda explica as composições e as restrições complementares.
-- **Modelo e histórico em páginas próprias.** A página do diagrama apresenta somente o modelo final e sua explicação. O relato das alterações fica nestas notas, e a imagem não exibe o rótulo de revisão. PNG, SVG e fonte PlantUML continuam disponíveis na página do modelo.
+- **Modelo e histórico em páginas próprias.** A página do diagrama apresenta somente o modelo final e sua explicação. O relato das alterações fica nestas notas, e a imagem não exibe o rótulo de revisão. Naquela publicação, a página oferecia PNG, SVG e fonte PlantUML; a opção de visualização foi simplificada no patch 2026.10.15.1.
 
 ### Limitações conhecidas
 

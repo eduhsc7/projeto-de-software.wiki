@@ -1,0 +1,69 @@
+@startuml
+!include estilo.puml
+title Sequência 1 | identificar e validar celular
+autonumber
+actor "Usuário" as U
+boundary "telas de identificação\ne validação SMS" as T
+control "controle:\nAssinaturaController" as C
+entity "assinante:\nAssinante" as A
+participant "envioSMS:\nServicoSMS" as S
+
+note over U,S
+  Cenário: validar o celular para liberar a escolha do plano.
+  As mensagens expressam responsabilidades conceituais do cenário.
+end note
+U -> T : informar celular
+T -> C : identificar assinante(celular)
+C -> A : associar celular ao assinante identificado
+U -> T : solicitar código por SMS
+T -> C : emitir código para o celular
+
+loop enquanto o celular não estiver validado
+  create entity "codigoDaEmissao:\nCodigoConfirmacao" as K
+  C -> K : <<create>> valor, dataHoraEmissao,\ntentativasInvalidas = 0, PENDENTE
+  note right of K
+    Cada emissão cria uma instância distinta.
+    Os registros anteriores são preservados.
+  end note
+  C -> A : vincular o código emitido
+  C -> S : enviar código(celular, valor)
+  S ->> U : SMS com o código
+
+  loop enquanto este código estiver PENDENTE
+    U -> T : informar código ou solicitar reenvio
+    T -> C : encaminhar ação
+    alt solicitação de reenvio
+      C -> K : definir situacao = SUBSTITUIDO
+      C -> T : confirmar solicitação de reenvio
+    else código informado
+      C -> K : conferir valor informado
+      K --> C : corresponde / não corresponde
+      alt valor correto e tentativasInvalidas < 3
+        C -> K : definir situacao = VALIDADO
+        C -> T : confirmar validação do celular
+        T -> U : liberar escolha do plano
+      else valor incorreto
+        C -> K : incrementar tentativasInvalidas
+        K --> C : quantidade de erros
+        alt tentativasInvalidas < 3
+          C -> T : informar código inválido e permitir outra tentativa
+          T -> U : solicitar novamente o código
+        else tentativasInvalidas = 3
+          C -> K : definir situacao = BLOQUEADO
+          C -> T : informar bloqueio e solicitar novo código
+          T -> U : oferecer nova emissão
+          U -> T : solicitar novo código
+          T -> C : emitir novo código para o celular
+        end
+      end
+    end
+  end
+end
+
+note over C,K
+  No máximo um código PENDENTE por assinante.
+  Código BLOQUEADO ou SUBSTITUIDO não volta a PENDENTE.
+  A validação bem-sucedida encerra os laços; ainda não existe Assinatura.
+end note
+ref over U,C : Sequência 2 — plano, seleção e endereço
+@enduml

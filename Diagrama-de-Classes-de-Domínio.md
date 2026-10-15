@@ -12,7 +12,7 @@ O conteúdo complementa a [Lista de Classes Candidatas](https://github.com/eduhs
 
 ![Diagrama de classes de domínio de Minha Refeição](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.png)
 
-[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.png) · [Versão vetorial SVG](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.svg) · [Fonte editável PlantUML](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.puml)
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-dominio/diagrama-dominio.png)
 
 ## Visão geral
 

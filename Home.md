@@ -18,11 +18,11 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 ### N1
 
 - [Protótipo - Diagrama de Telas](https://github.com/eduhsc7/projeto-de-software/wiki/Prot%C3%B3tipo-%E2%80%90-Diagrama-de-Telas)
-- [Classes Candidatas Identificadas]()
+- [Classes Candidatas Identificadas](https://github.com/eduhsc7/projeto-de-software/wiki/Lista-de-Classes-Candidatas)
 - [Diagrama de Classes de Domínio](https://github.com/eduhsc7/projeto-de-software/wiki/Diagrama-de-Classes-de-Dom%C3%ADnio)
-- [Vídeo Explicativo]()
+- Vídeo Explicativo
 
-## Diagramas UML da implementação
+## Diagramas UML
 
 - [Diagramas de Sequência — PNG](https://github.com/eduhsc7/projeto-de-software/wiki/Diagramas-de-Sequencia)
 
@@ -31,3 +31,5 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 - [Notas de Atualização](https://github.com/eduhsc7/projeto-de-software/wiki/Notas-de-Atualizacao)
 
 ## Repositório
+
+[Acessar o repositório](https://github.com/eduhsc7/projeto-de-software)

@@ -1,0 +1,16 @@
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #52677B
+skinparam sequenceArrowColor #405970
+skinparam sequenceLifeLineBorderColor #9BAFC1
+skinparam sequenceParticipantBackgroundColor #E3EDF7
+skinparam sequenceParticipantBorderColor #71889C
+skinparam sequenceGroupBorderColor #8EA5B9
+skinparam sequenceGroupHeaderFontColor #183B56
+skinparam noteBackgroundColor #FFF5D9
+skinparam noteBorderColor #C9AB61
+skinparam maxMessageSize 280
+hide footbox
