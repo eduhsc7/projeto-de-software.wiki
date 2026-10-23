@@ -1,69 +1,71 @@
 @startuml
 !include estilo.puml
-title Sequência 1 | identificar e validar celular
+title Sequência 1 | identificar e validar celular (telas 1 a 3)
 autonumber
 actor "Usuário" as U
-boundary "telas de identificação\ne validação SMS" as T
-control "controle:\nAssinaturaController" as C
+boundary ":TelaIdentificacao" as T
+control ":AssinaturaController" as C
+collections ":RepositorioAssinantes" as R
 entity "assinante:\nAssinante" as A
-participant "envioSMS:\nServicoSMS" as S
+participant ":ServicoSMS" as S
 
-note over U,S
-  Cenário: validar o celular para liberar a escolha do plano.
-  As mensagens expressam responsabilidades conceituais do cenário.
-end note
 U -> T : informar celular
-T -> C : identificar assinante(celular)
-C -> A : associar celular ao assinante identificado
-U -> T : solicitar código por SMS
-T -> C : emitir código para o celular
+T -> C : identificarAssinante(celular: Texto): Assinante
+C -> R : buscarPorCelular(celular: Texto): Assinante
+R --> C : assinante [0..1]
+opt celular ainda não cadastrado
+  create A
+  C -> A : <<create>> Assinante(celular: Texto)
+  C -> R : salvar(assinante: Assinante): void
+end
+C --> T : assinante
 
 loop enquanto o celular não estiver validado
-  create entity "codigoDaEmissao:\nCodigoConfirmacao" as K
-  C -> K : <<create>> valor, dataHoraEmissao,\ntentativasInvalidas = 0, PENDENTE
+  U -> T : solicitar código (ou reenvio)
+  T -> C : solicitarCodigo(assinante: Assinante): void
+  C -> A : emitirCodigo(): CodigoConfirmacao
+  opt existe código PENDENTE (reenvio)
+    A -> A : codigoPendente().substituir()
+  end
+  create entity "codigo:\nCodigoConfirmacao" as K
+  A -> K : <<create>> CodigoConfirmacao()
   note right of K
-    Cada emissão cria uma instância distinta.
-    Os registros anteriores são preservados.
+    valor gerado, dataHoraEmissao = agora,
+    tentativasInvalidas = 0, situacao = PENDENTE
   end note
-  C -> A : vincular o código emitido
-  C -> S : enviar código(celular, valor)
+  A --> C : codigo
+  C ->> S : enviar(celular: Texto, mensagem: Texto): void
   S ->> U : SMS com o código
 
-  loop enquanto este código estiver PENDENTE
-    U -> T : informar código ou solicitar reenvio
-    T -> C : encaminhar ação
-    alt solicitação de reenvio
-      C -> K : definir situacao = SUBSTITUIDO
-      C -> T : confirmar solicitação de reenvio
-    else código informado
-      C -> K : conferir valor informado
-      K --> C : corresponde / não corresponde
-      alt valor correto e tentativasInvalidas < 3
-        C -> K : definir situacao = VALIDADO
-        C -> T : confirmar validação do celular
-        T -> U : liberar escolha do plano
-      else valor incorreto
-        C -> K : incrementar tentativasInvalidas
-        K --> C : quantidade de erros
-        alt tentativasInvalidas < 3
-          C -> T : informar código inválido e permitir outra tentativa
-          T -> U : solicitar novamente o código
-        else tentativasInvalidas = 3
-          C -> K : definir situacao = BLOQUEADO
-          C -> T : informar bloqueio e solicitar novo código
-          T -> U : oferecer nova emissão
-          U -> T : solicitar novo código
-          T -> C : emitir novo código para o celular
-        end
+  loop enquanto codigo.situacao = PENDENTE e o usuário não pedir reenvio
+    U -> T : informar código recebido
+    T -> C : validarCodigo(assinante: Assinante, valorInformado: Texto): SituacaoCodigo
+    C -> A : codigoPendente(): CodigoConfirmacao
+    A --> C : codigo
+    C -> K : validar(valorInformado: Texto): SituacaoCodigo
+    alt valorInformado = valor
+      K -> K : situacao = VALIDADO
+    else valor incorreto
+      K -> K : registrarTentativaInvalida(): void
+      opt tentativasInvalidas = 3
+        K -> K : situacao = BLOQUEADO
       end
+    end
+    K --> C : situacao
+    C --> T : situacao
+    alt situacao = VALIDADO
+      T -> U : exibir "Código validado" e liberar planos
+    else situacao = PENDENTE — FA1 código inválido
+      T -> U : informar código inválido e tentativas restantes
+    else situacao = BLOQUEADO — FA1 limite atingido
+      T -> U : informar bloqueio e oferecer novo código
     end
   end
 end
 
 note over C,K
-  No máximo um código PENDENTE por assinante.
-  Código BLOQUEADO ou SUBSTITUIDO não volta a PENDENTE.
-  A validação bem-sucedida encerra os laços; ainda não existe Assinatura.
+  R1: três tentativas inválidas bloqueiam o código; um novo código começa com zero.
+  R2: no máximo um código PENDENTE por assinante; o reenvio substitui o pendente.
 end note
 ref over U,C : Sequência 2 — plano, seleção e endereço
 @enduml

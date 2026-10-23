@@ -1,5 +1,17 @@
 # Notas de Atualização
 
+## Patch 2026.10.23 — Entrega 3: projeto
+
+Adequação ao checklist de autoavaliação da Entrega 3 (diagramas de sequência e de classes de projeto).
+
+- **Nova seção do cenário:** a página [Cenário de uso: Assinar Plano de Refeições](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes) reúne cenário (fluxo principal e FA1 a FA3), protótipo, sequências, diagrama de classes de projeto e rastreabilidade.
+- **Sequências em nível de projeto:** as mensagens passaram a ser operações com parâmetros, tipos e retornos. Entraram coleções (`RepositorioAssinantes`, `RepositorioAssinaturas`, `Catalogo`) e serviços (`ServicoSMS`, `GeradorProtocolo`); o controlador coordena e as entidades executam as regras.
+- **Diagrama de classes de projeto:** novo, com operações, visibilidade, navegabilidade, composições, agregações e dependências derivadas das sequências.
+- **Quantidade de refeições:** decisão de modelagem — uma refeição corresponde a uma unidade de prato principal. `Pedido.calcularTotalRefeicoes` e `PlanoAssinatura.permiteQuantidade` verificam o limite do plano (FA2). Substitui a limitação "contagem de refeições em aberto" dos patches anteriores.
+- **Validação do código:** a regra das três tentativas foi transferida para `CodigoConfirmacao.validar`, que devolve a situação do código.
+
+---
+
 ## Patch 2026.10.15.1 — Diagramas em sincronia
 
 A jornada de contratação passa a usar as mesmas regras em todas as suas visões. Este patch abrange os diagramas da wiki, o storyboard, sua apresentação e os textos de apoio.

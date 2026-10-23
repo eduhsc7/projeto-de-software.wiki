@@ -22,9 +22,14 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 - [Diagrama de Classes de Domínio](https://github.com/eduhsc7/projeto-de-software/wiki/Diagrama-de-Classes-de-Dom%C3%ADnio)
 - Vídeo Explicativo
 
-## Diagramas UML
+### N2 — Entrega 3: Diagramas de Sequência e de Classes de Projeto
 
-- [Diagramas de Sequência — PNG](https://github.com/eduhsc7/projeto-de-software/wiki/Diagramas-de-Sequencia)
+Uma seção por cenário de caso de uso, com cenário, protótipo, diagramas de sequência e diagrama de classes de projeto:
+
+- [Cenário de uso: Assinar Plano de Refeições](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes)
+  - [Diagramas de Sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagramas-de-sequência)
+  - [Diagrama de Classes de Projeto](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#4-diagrama-de-classes-de-projeto)
+  - [Rastreabilidade das operações](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#5-rastreabilidade-das-operações)
 
 ## Documentação do projeto
 

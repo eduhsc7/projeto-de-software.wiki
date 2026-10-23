@@ -1,83 +1,101 @@
 @startuml
 !include estilo.puml
-title Sequência 2 | plano, seleção e endereço
+title Sequência 2 | plano, preferências, seleção e endereço (telas 4 a 12)
 autonumber
 actor "Usuário" as U
-boundary "telas de seleção\ne endereço" as T
-control "controle:\nAssinaturaController" as C
+boundary ":TelaContratacao" as T
+control ":AssinaturaController" as C
+collections ":Catalogo" as CT
+collections ":RepositorioAssinaturas" as RA
 entity "assinante:\nAssinante" as A
+entity "plano:\nPlanoAssinatura" as PL
 entity "cardapio:\nCardapio" as CA
-note over U,CA : Precondição: celular validado na sequência 1.
+entity "opcao:\nOpcaoCardapio" as OP
+note over U,CA : Precondição: celular validado (Sequência 1).
 
-group Escolha e confirmação do plano
-  C -> T : apresentar ofertas de PlanoAssinatura
+group Plano (telas 4 e 5)
+  T -> C : listarPlanos(): Lista<PlanoAssinatura>
+  C -> CT : listarPlanos(): Lista<PlanoAssinatura>
+  CT --> C : planos
+  C --> T : planos
   T -> U : exibir quantidade de refeições, periodicidade e valor
   U -> T : escolher e confirmar plano
-  T -> C : confirmar plano selecionado
-  group Criação conjunta da contratação e do pedido inicial
-    create entity "assinatura:\nAssinatura" as AS
-    C -> AS : <<create>> assinante, plano, valorContratado,\nstatus = EM_PREENCHIMENTO
-    create entity "pedidoInicial:\nPedido" as P
-    C -> P : <<create>> assinatura, status = EM_MONTAGEM
-    C -> AS : vincular exatamente um pedido inicial
-  end
+  T -> C : confirmarPlano(assinante: Assinante, plano: PlanoAssinatura): Assinatura
+  create entity "assinatura:\nAssinatura" as AS
+  C -> AS : <<create>> Assinatura(assinante: Assinante, plano: PlanoAssinatura)
+  create entity "pedido:\nPedido" as P
+  AS -> P : <<create>> Pedido(assinatura: Assinatura)
+  note right of P
+    assinatura: EM_PREENCHIMENTO, valorContratado = plano.valor
+    pedido inicial: EM_MONTAGEM, sem itens
+  end note
+  C -> RA : salvar(assinatura: Assinatura): void
+  C --> T : assinatura
 end
 
-group Preferências e seleção de alimentos
-  C -> T : solicitar preferências alimentares
-  T -> U : apresentar preferências
-  U -> T : informar preferências
-  T -> C : preferências selecionadas
-  C -> A : registrar vínculos com PreferenciaAlimentar
-  loop até obter seleção válida e confirmada
-    C -> CA : consultar ofertas vigentes(plano, preferências)
-    CA --> C : entradas elegíveis: ItemCardapio [0..*]
-    note right of CA
-      Cada ItemCardapio oferece uma OpcaoCardapio.
-      Considerar vigência, opções permitidas pelo plano
-      e compatibilidade com as preferências.
-    end note
-    C -> T : apresentar opções por CategoriaAlimento
-    T -> U : pratos principais, acompanhamentos e sobremesas
-    U -> T : selecionar entradas e quantidades
-    T -> C : seleção de ItemCardapio com quantidade
-    C -> C : validar seleção não vazia, ofertas, quantidades positivas\ne compatibilidade com o limite do plano
-    alt seleção incompatível ou quantidade inválida — FA2
-      C -> T : informar critério e limite aplicável
-      T -> U : solicitar ajuste da seleção
+group Preferências (tela 6)
+  T -> C : listarPreferencias(): Lista<PreferenciaAlimentar>
+  C -> CT : listarPreferencias(): Lista<PreferenciaAlimentar>
+  CT --> C : preferencias
+  C --> T : preferencias
+  U -> T : marcar preferências
+  T -> C : registrarPreferencias(assinante: Assinante, preferencias: Lista<PreferenciaAlimentar>): void
+  C -> A : definirPreferencias(preferencias: Lista<PreferenciaAlimentar>): void
+end
+
+group Seleção de pratos, acompanhamentos e sobremesas (telas 7 a 10)
+  T -> C : listarOpcoes(assinatura: Assinatura): Lista<ItemCardapio>
+  C -> CT : buscarCardapioVigente(data: Data): Cardapio
+  CT --> C : cardapio
+  C -> CA : itensElegiveis(plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>): Lista<ItemCardapio>
+  loop para cada ItemCardapio do cardápio
+    CA -> PL : permiteOpcao(opcao: OpcaoCardapio): Booleano
+    CA -> OP : atende(preferencias: Lista<PreferenciaAlimentar>): Booleano
+  end
+  CA --> C : itens elegíveis
+  C --> T : itens elegíveis
+  T -> U : exibir opções por CategoriaAlimento
+
+  loop até a seleção ser válida e confirmada no resumo
+    U -> T : selecionar itens e quantidades
+    T -> C : definirSelecao(assinatura: Assinatura, selecao: Mapa<ItemCardapio, Inteiro>): Booleano
+    C -> P : atualizarItens(selecao: Mapa<ItemCardapio, Inteiro>): Booleano
+    P -> P : criar ou atualizar ItemPedido;\nremover itens desmarcados
+    P --> C : seleção não vazia e quantidades > 0
+    C -> P : calcularTotalRefeicoes(): Inteiro
+    P --> C : total (soma das quantidades de PRATO_PRINCIPAL)
+    C -> PL : permiteQuantidade(totalRefeicoes: Inteiro): Booleano
+    PL --> C : 1 <= total <= quantidadeRefeicoes
+    C --> T : seleção válida?
+    alt seleção inválida ou acima do limite do plano — FA2
+      T -> U : informar limite do plano e pedir ajuste
     else seleção válida
-      C -> P : compor seleção do pedido
-      P -> P : sincronizar ItemPedido com a seleção atual:\ncriar ou atualizar os selecionados; remover os desmarcados
-      note right of P
-        Cada ItemPedido pertence a este Pedido
-        e seleciona exatamente um ItemCardapio.
-        Mesma entrada: um item com quantidade consolidada.
-      end note
-      P --> C : resumo dos itens e quantidades
-      C -> T : apresentar resumo
-      T -> U : solicitar confirmação
-      U -> T : confirmar ou ajustar seleção
-      T -> C : decisão sobre o resumo
+      T -> C : obterItens(assinatura: Assinatura): Lista<ItemPedido>
+      C -> P : getItens(): Lista<ItemPedido>
+      P --> C : itens
+      C --> T : itens
+      T -> U : exibir resumo do pedido
+      U -> T : confirmar resumo (ou voltar e ajustar)
     end
   end
 end
 
-group Endereço e preparação do pagamento
-  T -> U : solicitar endereço de entrega
-  U -> T : informar endereço
-  T -> C : dados do endereço
-  ref over C,AS : Identificar ou registrar EnderecoEntrega\n(obter a referência do endereço informado)
-  C -> AS : associar EnderecoEntrega
-  C -> AS : registrar previsaoPrimeiraEntrega
-  C -> AS : definir status = AGUARDANDO_PAGAMENTO
-  C -> T : apresentar endereço, previsão e próxima etapa
-  T -> U : exibir Aguardando Pagamento
+group Endereço (telas 11 e 12)
+  U -> T : informar endereço de entrega
+  T -> C : registrarEndereco(assinatura: Assinatura, dados: DadosEndereco): Data
+  create entity "endereco:\nEnderecoEntrega" as E
+  C -> E : <<create>> EnderecoEntrega(dados: DadosEndereco)
+  C -> AS : definirEndereco(endereco: EnderecoEntrega): void
+  C -> AS : calcularPrevisaoPrimeiraEntrega(): Data
+  AS --> C : previsao
+  C -> AS : aguardarPagamento(): void
+  note right of AS
+    exige endereço e pedido com itens;
+    status = AGUARDANDO_PAGAMENTO
+  end note
+  C -> RA : salvar(assinatura: Assinatura): void
+  C --> T : previsao
+  T -> U : exibir "Aguardando pagamento" e previsão da 1ª entrega
 end
-
-note over AS,P
-  Assinatura com um pedido inicial e um endereço.
-  Pedido em EM_MONTAGEM, com seleção válida e confirmada.
-  Somar pratos, acompanhamentos e sobremesas não define automaticamente o número de refeições.
-end note
 ref over U,C : Sequência 3 — pagamento e confirmação
 @enduml

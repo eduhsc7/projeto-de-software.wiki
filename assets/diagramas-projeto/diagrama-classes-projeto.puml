@@ -1,0 +1,223 @@
+@startuml
+!pragma layout smetana
+title Minha Refeição — Diagrama de Classes de Projeto
+caption Cenário de uso: Assinar Plano de Refeições
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F5F9FD
+skinparam classHeaderBackgroundColor #DFEBF7
+skinparam classBorderColor #48637C
+skinparam ArrowColor #41586E
+skinparam dpi 110
+hide circle
+hide empty members
+
+class AssinaturaController <<control>> {
+  +identificarAssinante(celular: Texto): Assinante
+  +solicitarCodigo(assinante: Assinante): void
+  +validarCodigo(assinante: Assinante, valorInformado: Texto): SituacaoCodigo
+  +listarPlanos(): Lista<PlanoAssinatura>
+  +confirmarPlano(assinante: Assinante, plano: PlanoAssinatura): Assinatura
+  +listarPreferencias(): Lista<PreferenciaAlimentar>
+  +registrarPreferencias(assinante: Assinante, preferencias: Lista<PreferenciaAlimentar>): void
+  +listarOpcoes(assinatura: Assinatura): Lista<ItemCardapio>
+  +definirSelecao(assinatura: Assinatura, selecao: Mapa<ItemCardapio, Inteiro>): Booleano
+  +obterItens(assinatura: Assinatura): Lista<ItemPedido>
+  +registrarEndereco(assinatura: Assinatura, dados: DadosEndereco): Data
+  +pagar(assinatura: Assinatura, cartao: DadosCartao): SituacaoPagamento
+}
+
+class RepositorioAssinantes <<collection>> {
+  +buscarPorCelular(celular: Texto): Assinante
+  +salvar(assinante: Assinante): void
+}
+class RepositorioAssinaturas <<collection>> {
+  +salvar(assinatura: Assinatura): void
+}
+class Catalogo <<collection>> {
+  +listarPlanos(): Lista<PlanoAssinatura>
+  +listarPreferencias(): Lista<PreferenciaAlimentar>
+  +buscarCardapioVigente(data: Data): Cardapio
+}
+class ServicoSMS <<service>> {
+  +enviar(celular: Texto, mensagem: Texto): void
+}
+class GeradorProtocolo <<service>> {
+  +gerar(): Texto
+}
+class OperadoraCartao <<external>> {
+  -nome: Texto
+  +autorizar(valor: Dinheiro, cartao: DadosCartao): SituacaoPagamento
+}
+
+class Assinante <<entity>> {
+  -celular: Texto
+  +Assinante(celular: Texto)
+  +emitirCodigo(): CodigoConfirmacao
+  +codigoPendente(): CodigoConfirmacao
+  +definirPreferencias(preferencias: Lista<PreferenciaAlimentar>): void
+  +getPreferencias(): Lista<PreferenciaAlimentar>
+}
+class CodigoConfirmacao <<entity>> {
+  -valor: Texto
+  -dataHoraEmissao: DataHora
+  -tentativasInvalidas: Inteiro = 0
+  -situacao: SituacaoCodigo
+  +CodigoConfirmacao()
+  +validar(valorInformado: Texto): SituacaoCodigo
+  +substituir(): void
+  -registrarTentativaInvalida(): void
+}
+class PreferenciaAlimentar <<entity>> {
+  -descricao: Texto
+}
+class PlanoAssinatura <<entity>> {
+  -nome: Texto
+  -quantidadeRefeicoes: Inteiro
+  -periodicidadeEntrega: Texto
+  -valor: Dinheiro
+  +permiteOpcao(opcao: OpcaoCardapio): Booleano
+  +permiteQuantidade(totalRefeicoes: Inteiro): Booleano
+}
+class Assinatura <<entity>> {
+  -status: SituacaoAssinatura
+  -valorContratado: Dinheiro
+  -numeroProtocolo: Texto [0..1]
+  -previsaoPrimeiraEntrega: Data [0..1]
+  +Assinatura(assinante: Assinante, plano: PlanoAssinatura)
+  +getPlano(): PlanoAssinatura
+  +getPedido(): Pedido
+  +definirEndereco(endereco: EnderecoEntrega): void
+  +calcularPrevisaoPrimeiraEntrega(): Data
+  +aguardarPagamento(): void
+  +iniciarPagamento(operadora: OperadoraCartao): Pagamento
+  +ativar(protocolo: Texto): void
+}
+class Pedido <<entity>> {
+  -status: SituacaoPedido
+  +Pedido(assinatura: Assinatura)
+  +atualizarItens(selecao: Mapa<ItemCardapio, Inteiro>): Booleano
+  +calcularTotalRefeicoes(): Inteiro
+  +getItens(): Lista<ItemPedido>
+  +aprovar(): void
+}
+class ItemPedido <<entity>> {
+  -quantidade: Inteiro
+  +ItemPedido(item: ItemCardapio, quantidade: Inteiro)
+  +alterarQuantidade(quantidade: Inteiro): void
+}
+class Cardapio <<entity>> {
+  -inicioVigencia: Data
+  -fimVigencia: Data
+  +itensElegiveis(plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>): Lista<ItemCardapio>
+}
+class ItemCardapio <<entity>> {
+  +getOpcao(): OpcaoCardapio
+}
+class OpcaoCardapio <<entity>> {
+  -nome: Texto
+  -categoria: CategoriaAlimento
+  +atende(preferencias: Lista<PreferenciaAlimentar>): Booleano
+}
+class EnderecoEntrega <<entity>> {
+  -logradouro: Texto
+  -numero: Texto
+  -complemento: Texto [0..1]
+  -bairro: Texto
+  -cidade: Texto
+  -uf: Texto
+  -cep: Texto
+  +EnderecoEntrega(dados: DadosEndereco)
+}
+class Pagamento <<entity>> {
+  -valor: Dinheiro
+  -dataHoraSolicitacao: DataHora
+  -dataHoraConfirmacao: DataHora [0..1]
+  -situacao: SituacaoPagamento
+  +Pagamento(valor: Dinheiro, operadora: OperadoraCartao)
+  +confirmarAutorizacao(): void
+  +registrarRecusa(): void
+}
+class DadosEndereco <<datatype>> {
+  logradouro, numero, complemento,
+  bairro, cidade, uf, cep: Texto
+}
+class DadosCartao <<datatype>> {
+  numero: Texto
+  nomeTitular: Texto
+  validade: Texto
+  cvv: Texto
+}
+
+enum SituacaoCodigo <<enumeration>> {
+  PENDENTE
+  VALIDADO
+  BLOQUEADO
+  SUBSTITUIDO
+}
+enum SituacaoAssinatura <<enumeration>> {
+  EM_PREENCHIMENTO
+  AGUARDANDO_PAGAMENTO
+  ATIVA
+}
+enum SituacaoPedido <<enumeration>> {
+  EM_MONTAGEM
+  APROVADO
+}
+enum SituacaoPagamento <<enumeration>> {
+  EM_ANALISE
+  AUTORIZADO
+  RECUSADO
+}
+enum CategoriaAlimento <<enumeration>> {
+  PRATO_PRINCIPAL
+  ACOMPANHAMENTO
+  SOBREMESA
+}
+
+' Controlador: colaboradores mantidos como atributos (associação navegável)
+AssinaturaController --> "1" RepositorioAssinantes
+AssinaturaController --> "1" RepositorioAssinaturas
+AssinaturaController --> "1" Catalogo
+AssinaturaController --> "1" ServicoSMS
+AssinaturaController --> "1" GeradorProtocolo
+AssinaturaController --> "1" OperadoraCartao
+AssinaturaController ..> Assinatura : <<create>>
+AssinaturaController ..> EnderecoEntrega : <<create>>
+AssinaturaController ..> DadosCartao : <<use>>
+AssinaturaController ..> DadosEndereco : <<use>>
+
+RepositorioAssinantes o--> "0..*" Assinante
+RepositorioAssinaturas o--> "0..*" Assinatura
+Catalogo o--> "0..*" PlanoAssinatura
+Catalogo o--> "0..*" PreferenciaAlimentar
+Catalogo o--> "0..*" Cardapio
+
+Assinante "1" *--> "0..*" CodigoConfirmacao : recebe
+Assinante "0..*" --> "0..*" PreferenciaAlimentar : declara
+Assinatura "0..*" --> "1" Assinante : realizada por
+Assinatura "0..*" --> "1" PlanoAssinatura : refere-se a
+Assinatura "0..*" --> "0..1" EnderecoEntrega : utiliza
+Assinatura "1" *--> "1" Pedido : pedidoInicial
+Assinatura "1" *--> "0..*" Pagamento : registra
+Pagamento "0..*" --> "1" OperadoraCartao : analisado por
+Pedido "1" *--> "0..*" ItemPedido : contém
+ItemPedido "0..*" --> "1" ItemCardapio : seleciona
+Cardapio "1" *--> "1..*" ItemCardapio : contém
+ItemCardapio "0..*" --> "1" OpcaoCardapio : oferece
+PlanoAssinatura "0..*" --> "1..*" OpcaoCardapio : permite
+OpcaoCardapio "0..*" --> "0..*" PreferenciaAlimentar : atende a
+OperadoraCartao ..> DadosCartao : <<use>>
+EnderecoEntrega ..> DadosEndereco : <<use>>
+
+legend bottom left
+  <b>Notação</b>: seta = navegabilidade; losango preenchido = composição; losango vazio = agregação (coleção);
+  tracejada = dependência. Texto, Inteiro, Booleano, Dinheiro, Data, DataHora, Lista<T> e Mapa<K,V> são tipos de projeto.
+  Atributos-referência das associações e enumerações de status estão implícitos nas classes (ex.: Assinatura.status: SituacaoAssinatura).
+  <b>Regra de quantidade</b>: total de refeições = soma das quantidades de itens PRATO_PRINCIPAL; deve ficar entre 1 e plano.quantidadeRefeicoes.
+endlegend
+@enduml
