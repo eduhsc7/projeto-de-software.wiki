@@ -1,0 +1,216 @@
+@startuml
+!include estilo.puml
+title Minha Refeição | Assinar Plano de Refeições — extensões FA1, FA2 e FA3
+autonumber
+skinparam maxMessageSize 190
+actor "Usuário" as U
+boundary ":TelaIdentificacao" as TI
+boundary ":TelaContratacao" as TC
+boundary ":TelaPagamento" as TP
+control ":AssinaturaController" as C
+collections ":Assinantes" as AC
+collections ":Planos" as PLC
+collections ":PreferenciasAlimentares" as PRC
+collections ":Cardapios" as CC
+collections ":Assinaturas" as SC
+collections ":EnderecosEntrega" as EC
+participant ":ProcessadorSMS" as SMS
+participant ":ProcessadorProtocolo" as G
+participant ":OperadoraCartao\n«sistema externo»" as O
+entity "plano:«entity»\nPlanoAssinatura" as PL
+entity "cardapio:«entity»\nCardapio" as CA
+entity "itemOferta:«entity»\nItemCardapio" as IC
+entity "produto:«entity»\nOpcaoCardapio" as OP
+entity "assinante:«entity»\nAssinante" as A
+entity "codigoAnterior:«entity»\nCodigoConfirmacao" as KA
+entity "assinatura:«entity»\nAssinatura" as AS
+entity "pedido:«entity»\nPedido" as P
+entity "itemExistente:«entity»\nItemPedido" as IPE
+note over U,C
+Cada grupo é uma extensão independente, acionada no ponto indicado do fluxo principal.
+Não pressupõe que o usuário percorra FA1, FA2 e FA3 em sequência.
+Assinante, assinatura, pedido e demais colaboradores preservam a identidade do principal.
+end note
+group FA1 | confirmar posse do celular — código incorreto, bloqueio e reenvio
+ref over U,C : Entrada: confirmação do celular no fluxo principal; código PENDENTE.
+note over A,KA : KA representa o código recebido e ainda não validado.
+loop código pendente e usuário tenta confirmar
+U -> TI : confirmar posse do celular (código incorreto)
+TI -> C : confirmarCelular(assinante: Assinante, valorInformado: Texto): SituacaoCodigo
+C -> A : validarCodigo(valorInformado: Texto): SituacaoCodigo
+A -> A : codigoPendente(): CodigoConfirmacao [0..1]
+A --> A : codigoAnterior
+A -> KA : validar(valorInformado: Texto): SituacaoCodigo
+KA -> KA : registrarTentativaInvalida(): void
+alt menos de 3 tentativas inválidas
+note right of KA : Situação permanece PENDENTE.
+KA --> A : PENDENTE
+A --> C : PENDENTE
+C --> TI : PENDENTE
+TI --> U : código inválido; tentativas restantes
+else terceira tentativa inválida
+note right of KA : Situação passa a BLOQUEADO.
+KA --> A : BLOQUEADO
+A --> C : BLOQUEADO
+C --> TI : BLOQUEADO
+TI --> U : código bloqueado; solicitar novo código para prosseguir
+end
+end
+opt usuário solicita reenvio, antes ou após bloqueio
+U -> TI : obter novo código para validar o celular
+TI -> C : reenviarCodigo(assinante: Assinante): void
+C -> A : emitirCodigo(): CodigoConfirmacao
+A -> A : codigoPendente(): CodigoConfirmacao [0..1]
+A --> A : codigoAnterior [0..1]
+opt existe código PENDENTE
+A -> KA : substituir(): void
+end
+create entity "novoCodigo:«entity»\nCodigoConfirmacao" as K
+A -> K : <<create>> CodigoConfirmacao()
+note right of K : PENDENTE; tentativasInvalidas = 0
+A --> C : codigo
+C -> SMS : enviar(celular: Texto, mensagem: Texto): void
+SMS --> C : envio solicitado
+SMS ->> U : receber código para validar o celular
+C --> TI : novo código enviado
+TI --> U : novo código disponível; contador reiniciado
+end
+ref over U,C : Retorno: confirmar posse do celular com código PENDENTE; avançar somente após VALIDADO.
+end
+group FA2 | montar pedido — seleção inválida ou ajuste do resumo
+ref over U,C : Entrada: montagem/conferência do pedido inicial no fluxo principal.
+loop até seleção válida e resumo confirmado
+U -> TC : montar ou corrigir pedido inicial (itens e quantidades)
+TC -> C : montarPedido(assinatura: Assinatura, selecao: Mapa<ItemCardapio, Inteiro>): Booleano
+C -> AS : getPlano(): PlanoAssinatura
+AS --> C : plano
+C -> AS : getAssinante(): Assinante
+AS --> C : assinante
+C -> A : getPreferencias(): Lista<PreferenciaAlimentar>
+A --> C : preferencias
+C -> AS : getPedido(): Pedido
+AS --> C : pedido
+C -> P : definirSelecao(selecao: Mapa<ItemCardapio, Inteiro>, plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>, data: Data): Booleano
+P -> P : validarSelecao(selecao: Mapa<ItemCardapio, Inteiro>, plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>, data: Data): Booleano
+loop para cada entrada da seleção
+P -> IC : estaVigente(data: Data): Booleano
+IC -> CA : estaVigente(data: Data): Booleano
+CA --> IC : vigente
+IC --> P : vigente
+P -> IC : getOpcao(): OpcaoCardapio
+IC --> P : produto
+P -> PL : permiteOpcao(opcao: OpcaoCardapio): Booleano
+PL --> P : permitida
+P -> OP : atende(preferencias: Lista<PreferenciaAlimentar>): Booleano
+OP --> P : compativel
+end
+P -> P : calcularTotalRefeicoes(selecao: Mapa<ItemCardapio, Inteiro>): Inteiro
+loop para cada entrada da seleção
+P -> IC : getOpcao(): OpcaoCardapio
+IC --> P : produto
+P -> OP : getCategoria(): CategoriaAlimento
+OP --> P : categoria
+end
+note right of P : Somar apenas quantidades de PRATO_PRINCIPAL.
+P --> P : totalRefeicoes
+P -> PL : permiteQuantidade(totalRefeicoes: Inteiro): Booleano
+PL --> P : quantidadePermitida
+note right of P
+Válida se não vazia, todas as quantidades > 0,
+ofertas vigentes, permitidas e compatíveis,
+e 1 <= totalRefeicoes <= limite do plano.
+end note
+P --> P : selecaoValida
+alt seleção vazia, quantidade não positiva, oferta incompatível ou limite excedido
+P --> C : false
+C --> TC : false
+TC --> U : seleção inválida; informar regra e limite do plano
+note right of P : Itens anteriores preservados; nenhuma alteração antes de validar.
+else seleção corrigida satisfaz todas as regras
+P -> P : sincronizarItens(selecao: Mapa<ItemCardapio, Inteiro>): void
+loop para cada entrada selecionada
+P -> P : buscarItem(item: ItemCardapio): ItemPedido [0..1]
+P --> P : itemExistente [0..1]
+alt entrada ainda não selecionada
+create entity "itemPedido:«entity»\nItemPedido" as IP
+P -> IP : <<create>> ItemPedido(item: ItemCardapio, quantidade: Inteiro)
+else entrada já selecionada
+P -> IPE : alterarQuantidade(quantidade: Inteiro): void
+end
+end
+loop para cada item desmarcado
+P -> P : removerItem(item: ItemPedido): void
+note right of P : Remover e destruir somente o ItemPedido desmarcado.
+end
+note right of P : Ao sincronizar uma seleção válida, selecaoConfirmada = false.
+P --> C : true
+C --> TC : true
+TC -> C : consultarResumoPedido(assinatura: Assinatura): Lista<ItemPedido>
+C -> AS : getPedido(): Pedido
+AS --> C : pedido
+C -> P : getItens(): Lista<ItemPedido>
+P --> C : itens
+C --> TC : itens
+TC --> U : resumo atualizado
+alt usuário confirma o resumo
+U -> TC : confirmar composição do pedido inicial
+TC -> C : confirmarPedido(assinatura: Assinatura): Booleano
+C -> P : confirmarSelecao(): Booleano
+P --> C : true
+C --> TC : true
+else usuário deseja ajustar
+U -> TC : ajustar composição do pedido inicial
+end
+end
+end
+ref over U,C : Retorno: definir local da entrega somente com seleção válida e confirmada.
+end
+group FA3 | pagar assinatura — recusa, nova tentativa ou encerramento
+ref over U,C : Entrada: assinatura AGUARDANDO_PAGAMENTO; pedido com seleção confirmada.
+loop sem pagamento autorizado e usuário deseja prosseguir
+U -> TP : pagar assinatura ou repetir com outro cartão (dados do cartão)
+TP -> C : pagarAssinatura(assinatura: Assinatura, cartao: DadosCartao): SituacaoPagamento
+C -> AS : iniciarPagamento(operadora: OperadoraCartao): Pagamento
+create entity "pagamento:«entity»\nPagamento" as PG
+AS -> PG : <<create>> Pagamento(valor: Dinheiro, operadora: OperadoraCartao)
+note right of PG : EM_ANALISE; uma nova instância por tentativa.
+AS --> C : pagamento
+C -> AS : getValorContratado(): Dinheiro
+AS --> C : valorContratado
+C -> O : autorizar(valor: Dinheiro, cartao: DadosCartao): SituacaoPagamento
+activate O
+O --> C : resultado
+deactivate O
+alt resultado = RECUSADO
+C -> PG : registrarRecusa(): void
+C -> SC : guardar(assinatura: Assinatura): void
+C --> TP : RECUSADO
+TP --> U : pagamento recusado; tentar novamente, trocar cartão ou encerrar
+note right of AS : Permanece AGUARDANDO_PAGAMENTO; tentativa recusada preservada.
+break usuário encerra a contratação
+U -> TP : encerrar contratação sem pagamento autorizado
+TP --> U : sessão encerrada; assinatura continua aguardando pagamento
+end
+else resultado = AUTORIZADO
+C -> PG : confirmarAutorizacao(): void
+C -> G : gerar(): Texto
+G --> C : protocolo
+C -> AS : ativar(protocolo: Texto): void
+AS -> P : aprovar(): void
+note right of AS : Assinatura ATIVA; pedido APROVADO; protocolo registrado.
+C -> SC : guardar(assinatura: Assinatura): void
+C --> TP : AUTORIZADO
+TP -> C : consultarConfirmacao(assinatura: Assinatura): ConfirmacaoContratacao
+C -> AS : obterConfirmacao(): ConfirmacaoContratacao
+AS --> C : confirmacao
+C --> TP : confirmacao
+TP --> U : contratação confirmada: plano, itens, periodicidade,\nendereço, previsão e protocolo
+end
+end
+note over AS,PG
+Cada repetição cria um Pagamento distinto; não reutilizar o recusado.
+No máximo um EM_ANALISE ou AUTORIZADO por assinatura neste pagamento inicial.
+end note
+ref over U,C : Saída: confirmação da contratação após autorização ou encerramento sem ativar.
+end
+@enduml

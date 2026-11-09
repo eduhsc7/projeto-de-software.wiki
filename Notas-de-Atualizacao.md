@@ -1,5 +1,21 @@
 # Notas de Atualização
 
+## Patch 2026.11.09 — Fluxo principal completo e responsabilidades de projeto
+
+O cenário **Assinar Plano de Refeições** passa a apresentar o fluxo principal completo em um único diagrama de sequência e os fluxos alternativos juntos em outro. A visão de toda a contratação, da identificação à confirmação, é preservada sem divisão em diagramas por etapa.
+
+- **Fluxo principal contínuo:** `08-sequencia-principal.png` reúne a contratação bem-sucedida, cobrindo as 15 telas do protótipo. Os estímulos do ator deixam claro o objetivo de negócio de cada interação.
+- **Alternativos reunidos:** `09-sequencia-alternativos.png` contém FA1, FA2 e FA3, com código inválido e bloqueio, ajuste da seleção e recusa de pagamento. Seus pontos de entrada e retorno se relacionam ao principal.
+- **Criação distribuída:** o controlador coordena as solicitações, e a criação fica nas coleções e nos objetos responsáveis. As coleções passam a se chamar `Assinantes`, `Assinaturas`, `Planos`, `PreferenciasAlimentares`, `Cardapios` e `EnderecosEntrega`; o processamento de SMS e protocolo fica com `ProcessadorSMS` e `ProcessadorProtocolo`.
+- **Primeira entrega explícita:** `Entrega` registra endereço e previsão da primeira entrega. `Assinatura.primeiraEntrega` tem multiplicidade `0..1`; `/endereco` e `/previsaoPrimeiraEntrega` são derivados desse vínculo. O cenário não introduz entregas recorrentes. `OpcaoCardapio` continua representando o produto oferecido.
+- **Estados e dados completos:** o principal ilustra o cadastro de um novo assinante; um cadastro existente é reutilizado. A confirmação da seleção é guardada no pedido e precisa ser refeita após um ajuste válido; a vigência da oferta é verificada pelo cardápio. `ConfirmacaoContratacao` leva à tela todos os dados apresentados após a autorização.
+- **Consistência entre visões:** participantes, mensagens, métodos e relacionamentos do diagrama de classes acompanham as responsabilidades das sequências. A rastreabilidade passa a distinguir fluxo principal e alternativos.
+- **Navegação da wiki:** a página do cenário, a página inicial e a página `Diagramas-de-Sequencia` apontam para os dois diagramas atuais. A URL dessa página e as âncoras `#3-diagramas-de-sequência` e `#3-diagrama-de-sequência` continuam válidas.
+
+[Consultar os diagramas de sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagrama-de-sequência).
+
+---
+
 ## Patch 2026.10.23 — Entrega 3: projeto
 
 Adequação ao checklist de autoavaliação da Entrega 3 (diagramas de sequência e de classes de projeto).

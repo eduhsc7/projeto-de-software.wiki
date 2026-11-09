@@ -24,10 +24,10 @@ O projeto tem como objetivo modelar e desenvolver o cenário de uso **“Assinar
 
 ### N2 — Entrega 3: Diagramas de Sequência e de Classes de Projeto
 
-Uma seção por cenário de caso de uso, com cenário, protótipo, diagramas de sequência e diagrama de classes de projeto:
+Uma seção por cenário de caso de uso, com cenário, protótipo, fluxo principal completo em um diagrama de sequência, fluxos alternativos em outro e diagrama de classes de projeto:
 
 - [Cenário de uso: Assinar Plano de Refeições](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes)
-  - [Diagramas de Sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagramas-de-sequência)
+  - [Diagramas de Sequência — principal completo e alternativos](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagrama-de-sequência)
   - [Diagrama de Classes de Projeto](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#4-diagrama-de-classes-de-projeto)
   - [Rastreabilidade das operações](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#5-rastreabilidade-das-operações)
 

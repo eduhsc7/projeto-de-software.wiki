@@ -1,13 +1,23 @@
 # Diagramas de Sequência
 
-Os diagramas de sequência foram revisados para o **nível de projeto** na Entrega 3: as mensagens agora são operações com parâmetros, tipos e retornos, e cada uma corresponde a um método do diagrama de classes de projeto.
+O cenário **Assinar Plano de Refeições** é apresentado em nível de projeto com **o fluxo principal completo em um único diagrama e os fluxos alternativos juntos em outro**. O principal acompanha toda a contratação, da identificação à confirmação, sem divisão em diagramas por etapa. As mensagens são operações com parâmetros, tipos e retornos correspondentes às classes receptoras.
 
-Eles estão publicados junto com o cenário, o protótipo e o diagrama de classes de projeto em:
+Os diagramas estão publicados junto com o cenário, o protótipo e o diagrama de classes de projeto em:
 
-**[Cenário de uso: Assinar Plano de Refeições → 3. Diagramas de sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagramas-de-sequência)**
+**[Cenário de uso: Assinar Plano de Refeições → 3. Diagramas de sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagrama-de-sequência)**
 
-- [Sequência 1 — identificação e validação do celular (PNG)](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/05-sequencia-validacao.png)
-- [Sequência 2 — plano, preferências, seleção e endereço (PNG)](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/06-sequencia-selecao.png)
-- [Sequência 3 — pagamento e confirmação (PNG)](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/07-sequencia-pagamento.png)
+## Fluxo principal completo
+
+![Diagrama de sequência do fluxo principal completo: Assinar Plano de Refeições](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/08-sequencia-principal.png)
+
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/08-sequencia-principal.png)
+
+## Fluxos alternativos
+
+O segundo diagrama reúne **FA1 — código inválido**, **FA2 — seleção incompatível** e **FA3 — pagamento não autorizado**, com as condições de erro e os caminhos de nova tentativa ou encerramento.
+
+![Diagrama de sequência dos fluxos alternativos FA1 a FA3](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/09-sequencia-alternativos.png)
+
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/09-sequencia-alternativos.png)
 
 [← Voltar à página inicial](https://github.com/eduhsc7/projeto-de-software/wiki)

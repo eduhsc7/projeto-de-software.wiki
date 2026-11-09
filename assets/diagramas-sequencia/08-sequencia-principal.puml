@@ -1,0 +1,244 @@
+@startuml
+!include estilo.puml
+title Minha Refeição | Assinar Plano de Refeições — fluxo principal completo
+autonumber
+skinparam maxMessageSize 190
+actor "Usuário" as U
+boundary ":TelaIdentificacao" as TI
+boundary ":TelaContratacao" as TC
+boundary ":TelaPagamento" as TP
+control ":AssinaturaController" as C
+collections ":Assinantes" as AC
+collections ":Planos" as PLC
+collections ":PreferenciasAlimentares" as PRC
+collections ":Cardapios" as CC
+collections ":Assinaturas" as SC
+collections ":EnderecosEntrega" as EC
+participant ":ProcessadorSMS" as SMS
+participant ":ProcessadorProtocolo" as G
+participant ":OperadoraCartao\n«sistema externo»" as O
+entity "plano:«entity»\nPlanoAssinatura" as PL
+entity "cardapio:«entity»\nCardapio" as CA
+entity "itemOferta:«entity»\nItemCardapio" as IC
+entity "produto:«entity»\nOpcaoCardapio" as OP
+note over U,C
+Uma interação contínua: iniciar contratação até receber a confirmação.
+Caminho ilustrado: celular ainda não cadastrado; as coleções contêm planos e cardápio vigente.
+Alternativas FA1, FA2 e FA3 estão em diagrama próprio, referenciadas nos pontos de extensão.
+end note
+group Iniciar contratação e validar celular | telas 1 a 3
+U -> TI : iniciar contratação pelo celular (celular)
+TI -> C : iniciarContratacao(celular: Texto): Assinante
+C -> AC : localizarOuCadastrar(celular: Texto): Assinante
+AC -> AC : buscarPorCelular(celular: Texto): Assinante [0..1]
+AC --> AC : ausente [celular ainda não cadastrado]
+create entity "assinante:«entity»\nAssinante" as A
+AC -> A : <<create>> Assinante(celular: Texto)
+note right of AC
+Incorporar o novo assinante à coleção.
+Se já cadastrado, localizarOuCadastrar devolve o existente sem criar outro.
+end note
+AC --> C : assinante
+C -> A : emitirCodigo(): CodigoConfirmacao
+create entity "codigo:«entity»\nCodigoConfirmacao" as K
+A -> K : <<create>> CodigoConfirmacao()
+note right of K : PENDENTE; tentativasInvalidas = 0
+A --> C : codigo
+C -> SMS : enviar(celular: Texto, mensagem: Texto): void
+SMS --> C : envio solicitado
+SMS ->> U : receber código para validar o celular
+C --> TI : assinante
+TI --> U : solicitar código para confirmar a posse do celular
+U -> TI : confirmar posse do celular (código recebido)
+TI -> C : confirmarCelular(assinante: Assinante, valorInformado: Texto): SituacaoCodigo
+C -> A : validarCodigo(valorInformado: Texto): SituacaoCodigo
+A -> A : codigoPendente(): CodigoConfirmacao [0..1]
+A --> A : codigo [0..1]
+A -> K : validar(valorInformado: Texto): SituacaoCodigo
+ref over U,C : Ponto de extensão FA1 — código incorreto, bloqueio e reenvio
+K --> A : VALIDADO
+A --> C : VALIDADO
+C --> TI : VALIDADO
+TI --> U : celular validado; contratação liberada
+end
+group Consultar e contratar plano | telas 4 e 5
+U -> TC : consultar planos para contratar
+TC -> C : consultarPlanos(): Lista<PlanoAssinatura>
+C -> PLC : listar(): Lista<PlanoAssinatura>
+PLC --> C : planos
+C --> TC : planos
+TC --> U : planos: quantidade de refeições, periodicidade e valor
+U -> TC : contratar plano escolhido (plano)
+TC -> C : contratarPlano(assinante: Assinante, plano: PlanoAssinatura): Assinatura
+C -> A : celularValidado(): Booleano
+A --> C : true
+C -> SC : criar(assinante: Assinante, plano: PlanoAssinatura): Assinatura
+create entity "assinatura:«entity»\nAssinatura" as AS
+SC -> AS : <<create>> Assinatura(assinante: Assinante, plano: PlanoAssinatura)
+create entity "pedido:«entity»\nPedido" as P
+AS -> P : <<create>> Pedido(assinatura: Assinatura)
+note right of P : Assinatura EM_PREENCHIMENTO; pedido EM_MONTAGEM e vazio.
+SC --> C : assinatura
+C --> TC : assinatura
+TC --> U : plano contratado; solicitar preferências
+end
+group Definir preferências e consultar refeições | telas 6 a 9
+U -> TC : consultar preferências alimentares
+TC -> C : consultarPreferencias(): Lista<PreferenciaAlimentar>
+C -> PRC : listar(): Lista<PreferenciaAlimentar>
+PRC --> C : preferencias
+C --> TC : preferencias
+TC --> U : preferências disponíveis
+U -> TC : definir restrições e preferências das refeições (preferências)
+TC -> C : definirPreferencias(assinante: Assinante, preferencias: Lista<PreferenciaAlimentar>): void
+C -> A : definirPreferencias(preferencias: Lista<PreferenciaAlimentar>): void
+C --> TC : preferências registradas
+U -> TC : consultar refeições compatíveis com o plano e as preferências
+TC -> C : consultarRefeicoes(assinatura: Assinatura): Lista<ItemCardapio>
+C -> AS : getPlano(): PlanoAssinatura
+AS --> C : plano
+C -> AS : getAssinante(): Assinante
+AS --> C : assinante
+C -> A : getPreferencias(): Lista<PreferenciaAlimentar>
+A --> C : preferencias
+C -> AS : getPedido(): Pedido
+AS --> C : pedido
+C -> CC : buscarVigente(data: Data): Cardapio
+CC --> C : cardapio
+C -> CA : itensElegiveis(plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>): Lista<ItemCardapio>
+loop para cada entrada do cardápio vigente
+CA -> IC : getOpcao(): OpcaoCardapio
+IC --> CA : produto
+CA -> PL : permiteOpcao(opcao: OpcaoCardapio): Booleano
+PL --> CA : permitida
+CA -> OP : atende(preferencias: Lista<PreferenciaAlimentar>): Booleano
+OP --> CA : compativel
+end
+CA --> C : itensElegiveis
+C --> TC : itensElegiveis
+TC --> U : pratos principais, acompanhamentos e sobremesas elegíveis
+end
+group Montar e confirmar pedido inicial | telas 7 a 10
+U -> TC : montar pedido inicial (itens e quantidades)
+TC -> C : montarPedido(assinatura: Assinatura, selecao: Mapa<ItemCardapio, Inteiro>): Booleano
+C -> AS : getPlano(): PlanoAssinatura
+AS --> C : plano
+C -> AS : getAssinante(): Assinante
+AS --> C : assinante
+C -> A : getPreferencias(): Lista<PreferenciaAlimentar>
+A --> C : preferencias
+C -> AS : getPedido(): Pedido
+AS --> C : pedido
+C -> P : definirSelecao(selecao: Mapa<ItemCardapio, Inteiro>, plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>, data: Data): Booleano
+P -> P : validarSelecao(selecao: Mapa<ItemCardapio, Inteiro>, plano: PlanoAssinatura, preferencias: Lista<PreferenciaAlimentar>, data: Data): Booleano
+loop para cada entrada da seleção
+P -> IC : estaVigente(data: Data): Booleano
+IC -> CA : estaVigente(data: Data): Booleano
+CA --> IC : vigente
+IC --> P : vigente
+P -> IC : getOpcao(): OpcaoCardapio
+IC --> P : produto
+P -> PL : permiteOpcao(opcao: OpcaoCardapio): Booleano
+PL --> P : permitida
+P -> OP : atende(preferencias: Lista<PreferenciaAlimentar>): Booleano
+OP --> P : compativel
+end
+P -> P : calcularTotalRefeicoes(selecao: Mapa<ItemCardapio, Inteiro>): Inteiro
+loop para cada entrada da seleção
+P -> IC : getOpcao(): OpcaoCardapio
+IC --> P : produto
+P -> OP : getCategoria(): CategoriaAlimento
+OP --> P : categoria
+end
+note right of P : Somar apenas quantidades de PRATO_PRINCIPAL.
+P --> P : totalRefeicoes
+P -> PL : permiteQuantidade(totalRefeicoes: Inteiro): Booleano
+PL --> P : quantidadePermitida
+note right of P
+Válida se não vazia, todas as quantidades > 0,
+ofertas vigentes, permitidas e compatíveis,
+e 1 <= totalRefeicoes <= limite do plano.
+end note
+P --> P : true
+ref over U,C : Ponto de extensão FA2 — seleção inválida ou ajuste do resumo
+P -> P : sincronizarItens(selecao: Mapa<ItemCardapio, Inteiro>): void
+loop para cada entrada selecionada
+create entity "itemPedido:«entity»\nItemPedido" as IP
+P -> IP : <<create>> ItemPedido(item: ItemCardapio, quantidade: Inteiro)
+end
+note right of P : Ao sincronizar uma seleção válida, selecaoConfirmada = false.
+P --> C : true
+C --> TC : true
+TC -> C : consultarResumoPedido(assinatura: Assinatura): Lista<ItemPedido>
+C -> AS : getPedido(): Pedido
+AS --> C : pedido
+C -> P : getItens(): Lista<ItemPedido>
+P --> C : itens
+C --> TC : itens
+TC --> U : resumo do pedido para conferência
+U -> TC : confirmar composição do pedido inicial
+TC -> C : confirmarPedido(assinatura: Assinatura): Booleano
+C -> AS : getPedido(): Pedido
+AS --> C : pedido
+C -> P : confirmarSelecao(): Booleano
+P --> C : true
+C --> TC : true
+note right of P : selecaoConfirmada = true; pedido permanece EM_MONTAGEM até o pagamento.
+end
+group Definir local da primeira entrega | telas 11 e 12
+U -> TC : definir local de entrega das refeições (endereço)
+TC -> C : definirLocalEntrega(assinatura: Assinatura, dados: DadosEndereco): Data
+C -> EC : cadastrar(dados: DadosEndereco): EnderecoEntrega
+create entity "endereco:«entity»\nEnderecoEntrega" as E
+EC -> E : <<create>> EnderecoEntrega(dados: DadosEndereco)
+EC --> C : endereco
+C -> AS : definirPrimeiraEntrega(endereco: EnderecoEntrega): Data
+create entity "primeiraEntrega:«entity»\nEntrega" as EN
+AS -> EN : <<create>> Entrega(endereco: EnderecoEntrega, plano: PlanoAssinatura)
+EN -> EN : calcularPrevisao(plano: PlanoAssinatura): Data
+EN --> EN : previsao
+AS -> EN : getPrevisao(): Data
+EN --> AS : previsao
+AS --> C : previsao
+C -> AS : aguardarPagamento(): void
+note right of AS : Exige seleção confirmada e primeira entrega com endereço e previsão.
+C -> SC : guardar(assinatura: Assinatura): void
+C --> TC : previsao
+TC --> U : AGUARDANDO_PAGAMENTO e previsão da primeira entrega
+end
+group Pagar e concluir contratação | telas 13 a 15
+U -> TP : consultar valor para pagar a assinatura
+TP -> C : obterValorPagamento(assinatura: Assinatura): Dinheiro
+C -> AS : getValorContratado(): Dinheiro
+AS --> C : valorContratado
+C --> TP : valorContratado
+TP --> U : valor contratado e solicitação dos dados do cartão
+U -> TP : pagar assinatura com o cartão (dados do cartão)
+TP -> C : pagarAssinatura(assinatura: Assinatura, cartao: DadosCartao): SituacaoPagamento
+C -> AS : iniciarPagamento(operadora: OperadoraCartao): Pagamento
+create entity "pagamento:«entity»\nPagamento" as PG
+AS -> PG : <<create>> Pagamento(valor: Dinheiro, operadora: OperadoraCartao)
+note right of PG : EM_ANALISE; uma nova instância por tentativa.
+AS --> C : pagamento
+C -> AS : getValorContratado(): Dinheiro
+AS --> C : valorContratado
+C -> O : autorizar(valor: Dinheiro, cartao: DadosCartao): SituacaoPagamento
+activate O
+O --> C : AUTORIZADO
+deactivate O
+ref over U,C : Ponto de extensão FA3 — pagamento recusado, nova tentativa ou encerramento
+C -> PG : confirmarAutorizacao(): void
+C -> G : gerar(): Texto
+G --> C : protocolo
+C -> AS : ativar(protocolo: Texto): void
+AS -> P : aprovar(): void
+note right of AS : Assinatura ATIVA; pedido APROVADO; protocolo registrado.
+C -> SC : guardar(assinatura: Assinatura): void
+C --> TP : AUTORIZADO
+TP -> C : consultarConfirmacao(assinatura: Assinatura): ConfirmacaoContratacao
+C -> AS : obterConfirmacao(): ConfirmacaoContratacao
+AS --> C : confirmacao
+C --> TP : confirmacao
+TP --> U : contratação confirmada: plano, itens, periodicidade,\nendereço, previsão e protocolo
+end
+@enduml
