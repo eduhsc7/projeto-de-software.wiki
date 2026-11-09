@@ -2,9 +2,9 @@
 
 ## Minha Refeição — Diagramas de Sequência e de Classes de Projeto (Entrega 3)
 
-Esta seção reúne, para o cenário **Assinar Plano de Refeições**, o cenário de uso, o protótipo, os diagramas de sequência e o diagrama de classes de projeto. O **fluxo principal completo está em um único diagrama**, da identificação à confirmação; **FA1 a FA3 estão juntos em outro diagrama**. O fluxo não é dividido em diagramas por etapa. As mensagens e as classes receptoras mantêm os mesmos nomes, parâmetros e retornos nas duas visões de projeto.
+Esta seção reúne, para o cenário **Assinar Plano de Refeições**, o cenário de uso, o protótipo, o diagrama de sequência e o diagrama de classes de projeto. A apresentação principal é a **versão completa em uma única imagem**, com o fluxo principal e **FA1 a FA3 integrados**, da identificação à confirmação. As mensagens e as classes receptoras mantêm os mesmos nomes, parâmetros e retornos nas duas visões de projeto.
 
-Também estão disponíveis [a versão original em três partes e a versão completa com principal e FA1 a FA3 na mesma imagem](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia), cada uma acompanhada das classes de projeto correspondentes.
+A [versão antiga em três partes](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia#alternativa-original) permanece disponível como alternativa, acompanhada das classes de projeto originais.
 
 - [1. Cenário de uso](#1-cenário-de-uso)
 - [2. Protótipo](#2-protótipo)
@@ -52,11 +52,11 @@ O storyboard completo, com as 15 telas, está em [Protótipo — Diagrama de Tel
 
 ![Sequência geral de navegação do protótipo](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/prototipo/navegacao-geral.png)
 
-| Telas do protótipo | Objeto de interface (boundary) | Cobertura nos diagramas |
+| Telas do protótipo | Objeto de interface (boundary) | Cobertura no diagrama completo |
 | --- | --- | --- |
-| 1 a 3 — celular, SMS, código validado | `:TelaIdentificacao` | Fluxo principal completo; FA1 no diagrama de alternativos |
-| 4 a 12 — planos, preferências, pratos, acompanhamentos, sobremesas, resumo, endereço, aguardando pagamento | `:TelaContratacao` | Fluxo principal completo; FA2 no diagrama de alternativos |
-| 13 a 15 — pagamento, autorização, confirmação | `:TelaPagamento` | Fluxo principal completo; FA3 no diagrama de alternativos |
+| 1 a 3 — celular, SMS, código validado | `:TelaIdentificacao` | Identificação e validação do celular, com FA1 integrado |
+| 4 a 12 — planos, preferências, pratos, acompanhamentos, sobremesas, resumo, endereço, aguardando pagamento | `:TelaContratacao` | Contratação, seleção e primeira entrega, com FA2 integrado |
+| 13 a 15 — pagamento, autorização, confirmação | `:TelaPagamento` | Pagamento e confirmação, com FA3 integrado |
 
 ---
 
@@ -64,29 +64,33 @@ O storyboard completo, com as 15 telas, está em [Protótipo — Diagrama de Tel
 
 ## 3. Diagramas de sequência
 
-O primeiro diagrama mostra toda a contratação bem-sucedida, sem fragmentar o percurso em identificação, seleção e pagamento separados. O segundo reúne os fluxos alternativos FA1, FA2 e FA3, vinculados aos pontos correspondentes do principal.
+O diagrama completo é a apresentação principal do cenário. Ele reúne toda a contratação e os fluxos alternativos FA1, FA2 e FA3 em uma única interação, com linhas de vida e numeração contínuas.
 
 As linhas de vida distinguem **interface** (boundary), **controle** (control), **coleção** (collections), **domínio** (entity) e integrações externas. Os estímulos do usuário expressam o objetivo de negócio de cada interação. A interface repassa as solicitações ao `AssinaturaController`, que coordena o fluxo e delega as regras e a criação de objetos aos responsáveis. Setas tracejadas representam retornos; guardas e fragmentos UML identificam as condições e repetições necessárias.
 
-### 3.1 Fluxo principal completo
+<a id="31-fluxo-principal-completo"></a>
+
+### 3.1 Versão completa — apresentação principal
 
 O caminho ilustrado considera um celular ainda não cadastrado, tornando explícita a criação do assinante pela coleção `Assinantes`. Se o cadastro já existir, `localizarOuCadastrar` devolve o mesmo assinante sem criar outro. Planos e cardápio vigente já estão disponíveis nas coleções.
 
-![Diagrama de sequência do fluxo principal completo: Assinar Plano de Refeições, da identificação à confirmação](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/08-sequencia-principal.png)
+![Diagrama de sequência completo: contratação e FA1 a FA3 integrados na mesma imagem](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/10-sequencia-completa.png)
 
-[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/08-sequencia-principal.png)
+[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/10-sequencia-completa.png)
 
-### 3.2 Fluxos alternativos
+<a id="32-fluxos-alternativos"></a>
 
-![Diagrama de sequência dos fluxos alternativos: FA1 código inválido, FA2 seleção incompatível e FA3 pagamento não autorizado](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/09-sequencia-alternativos.png)
-
-[Abrir PNG em tamanho original](https://raw.githubusercontent.com/wiki/eduhsc7/projeto-de-software/assets/diagramas-sequencia/09-sequencia-alternativos.png)
+Os fluxos alternativos abaixo estão integrados ao diagrama completo:
 
 | Fluxo alternativo | Ponto do fluxo principal | Tratamento |
 | --- | --- | --- |
 | FA1 — código inválido | Passo 3, validação da identidade | Nova tentativa, bloqueio na terceira falha e emissão de novo código |
 | FA2 — seleção incompatível | Passo 8, validação do pedido | Informação do problema e ajuste da seleção |
 | FA3 — pagamento não autorizado | Passo 11, autorização do pagamento | Registro da recusa, nova tentativa, outro cartão ou encerramento |
+
+### 3.2 Versão antiga — alternativa
+
+A [versão original em três partes](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia#alternativa-original) permite consultar a apresentação anterior, com seus diagramas e classes correspondentes.
 
 ---
 
@@ -138,7 +142,7 @@ As classes `«entity»` vêm do [Diagrama de Classes de Domínio](https://github
 
 ## 5. Rastreabilidade das operações
 
-As assinaturas abaixo correspondem às operações das classes receptoras. **Principal** identifica o fluxo principal completo; **FA1**, **FA2** e **FA3** identificam os grupos do diagrama de alternativos. Construtores aparecem na classe criada; a mensagem parte da coleção ou entidade responsável pela criação.
+As assinaturas abaixo correspondem às operações das classes receptoras, todas presentes no diagrama completo acima. **Principal** identifica as interações do caminho bem-sucedido; **FA1**, **FA2** e **FA3** identificam os fragmentos alternativos integrados à mesma imagem. Construtores aparecem na classe criada; a mensagem parte da coleção ou entidade responsável pela criação.
 
 ### Controle e coleções
 
@@ -233,13 +237,13 @@ As assinaturas abaixo correspondem às operações das classes receptoras. **Pri
 
 | Item do checklist | Onde está |
 | --- | --- |
-| Validação de celular e código SMS, código inválido e limite de tentativas | Fluxo principal, validação da identidade; diagrama de alternativos, FA1 |
+| Validação de celular e código SMS, código inválido e limite de tentativas | Diagrama completo, validação da identidade e FA1 |
 | Seleção do plano, preferências alimentares e itens do cardápio | Fluxo principal, contratação do plano e montagem do pedido |
-| Verificação da quantidade de refeições permitida pelo plano | Fluxo principal, validação do pedido; diagrama de alternativos, FA2 |
+| Verificação da quantidade de refeições permitida pelo plano | Diagrama completo, validação do pedido e FA2 |
 | Registro do endereço e transição para Aguardando Pagamento | Fluxo principal, definição da primeira entrega |
-| Autorização com a operadora e pagamento não autorizado | Fluxo principal, pagamento; diagrama de alternativos, FA3 |
+| Autorização com a operadora e pagamento não autorizado | Diagrama completo, pagamento e FA3 |
 | Após aprovação: pagamento registrado, assinatura Ativa, pedido Aprovado, protocolo e confirmação | Fluxo principal, autorização e confirmação da contratação |
 
-Os arquivos-fonte PlantUML ficam em `assets/diagramas-sequencia/08-sequencia-principal.puml` e `assets/diagramas-sequencia/09-sequencia-alternativos.puml`; o fonte de classes fica em `assets/diagramas-projeto` no repositório da wiki.
+O arquivo-fonte PlantUML da sequência principal da wiki fica em `assets/diagramas-sequencia/10-sequencia-completa.puml`; o fonte de classes fica em `assets/diagramas-projeto` no repositório da wiki. Os fontes da alternativa antiga permanecem disponíveis nos mesmos diretórios de recursos.
 
 [← Voltar à página inicial](https://github.com/eduhsc7/projeto-de-software/wiki)

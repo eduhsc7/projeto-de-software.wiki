@@ -1,5 +1,15 @@
 # Notas de Atualização
 
+## Patch 2026.11.09.2 — Versão completa como apresentação principal
+
+A sequência completa de **Assinar Plano de Refeições**, com o fluxo principal e FA1 a FA3 na mesma imagem, passa a ser a apresentação principal da wiki.
+
+- **Versão principal:** a página do cenário, a página de diagramas e a navegação inicial destacam `10-sequencia-completa.png`, acompanhada das classes de projeto revisadas e da rastreabilidade.
+- **Alternativa preservada:** a versão original em três partes e suas classes de projeto continuam disponíveis em [Alternativa original](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia#alternativa-original).
+- **Ordem de apresentação:** a página de versões mostra primeiro a sequência completa e depois a alternativa original. Os links anteriores continuam válidos, e a apresentação em duas imagens fica disponível para consulta.
+
+---
+
 ## Patch 2026.11.09.1 — Alternativa original e sequência integral
 
 A página [Versões do diagrama de sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia) reúne duas opções de visualização do cenário **Assinar Plano de Refeições**.
