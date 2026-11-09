@@ -28,6 +28,7 @@ Uma seção por cenário de caso de uso, com cenário, protótipo, fluxo princip
 
 - [Cenário de uso: Assinar Plano de Refeições](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes)
   - [Diagramas de Sequência — principal completo e alternativos](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#3-diagrama-de-sequência)
+  - [Alternativas de visualização — versão original e versão completa em uma imagem](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia)
   - [Diagrama de Classes de Projeto](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#4-diagrama-de-classes-de-projeto)
   - [Rastreabilidade das operações](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#5-rastreabilidade-das-operações)
 

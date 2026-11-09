@@ -4,6 +4,8 @@
 
 Esta seção reúne, para o cenário **Assinar Plano de Refeições**, o cenário de uso, o protótipo, os diagramas de sequência e o diagrama de classes de projeto. O **fluxo principal completo está em um único diagrama**, da identificação à confirmação; **FA1 a FA3 estão juntos em outro diagrama**. O fluxo não é dividido em diagramas por etapa. As mensagens e as classes receptoras mantêm os mesmos nomes, parâmetros e retornos nas duas visões de projeto.
 
+Também estão disponíveis [a versão original em três partes e a versão completa com principal e FA1 a FA3 na mesma imagem](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia), cada uma acompanhada das classes de projeto correspondentes.
+
 - [1. Cenário de uso](#1-cenário-de-uso)
 - [2. Protótipo](#2-protótipo)
 - [3. Diagramas de sequência](#3-diagrama-de-sequência)

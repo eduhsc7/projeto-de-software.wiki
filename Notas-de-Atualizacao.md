@@ -1,5 +1,16 @@
 # Notas de Atualização
 
+## Patch 2026.11.09.1 — Alternativa original e sequência integral
+
+A página [Versões do diagrama de sequência](https://github.com/eduhsc7/projeto-de-software/wiki/Versoes-do-Diagrama-de-Sequencia) reúne duas opções de visualização do cenário **Assinar Plano de Refeições**.
+
+- **Versão original preservada:** os três diagramas de identificação, seleção e pagamento mantêm o estado do commit `7f1d6a6`, de 23 de outubro de 2026. As classes de projeto originais acompanham esse conjunto como referência histórica.
+- **Versão completa em uma imagem:** `10-sequencia-completa.png` integra o fluxo principal e FA1 a FA3, com linhas de vida contínuas, numeração das mensagens e fragmentos UML no mesmo desenho. Ela usa as responsabilidades e classes de projeto revisadas.
+- **Navegação:** a página inicial, a página de diagramas e o cenário apontam para a comparação. A apresentação com principal completo e alternativos em duas imagens continua disponível.
+- **Fontes editáveis:** os arquivos PlantUML e SVG acompanham as imagens nos diretórios de recursos da wiki.
+
+---
+
 ## Patch 2026.11.09 — Fluxo principal completo e responsabilidades de projeto
 
 O cenário **Assinar Plano de Refeições** passa a apresentar o fluxo principal completo em um único diagrama de sequência e os fluxos alternativos juntos em outro. A visão de toda a contratação, da identificação à confirmação, é preservada sem divisão em diagramas por etapa.
