@@ -32,6 +32,17 @@ Uma seção por cenário de caso de uso, com cenário, protótipo, diagrama de s
   - [Diagrama de Classes de Projeto](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#4-diagrama-de-classes-de-projeto)
   - [Rastreabilidade das operações](https://github.com/eduhsc7/projeto-de-software/wiki/Cenario-Assinar-Plano-de-Refeicoes#5-rastreabilidade-das-operações)
 
+### N2 — Entrega 4: Implementação em Java e Vídeo Explicativo
+
+Tradução do Diagrama de Sequência Completo e do Diagrama de Classes de Projeto em uma implementação prática em Java (Boundary, Control, Collection com persistência CSV e Entity):
+
+- [Implementação em Java — Cenário: Assinar Plano de Refeições](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java)
+  - [Visão geral da arquitetura em Java](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#1-visão-geral-da-arquitetura-em-java)
+  - [Correspondência entre os Diagramas UML e o Código-Fonte](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#2-correspondência-entre-os-diagramas-uml-e-o-código-fonte)
+  - [Realização do Fluxo Principal e dos Fluxos Alternativos (FA1, FA2 e FA3)](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#3-realização-do-fluxo-principal-e-dos-fluxos-alternativos-fa1-fa2-e-fa3)
+  - [Persistência de Dados em Arquivos CSV](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#4-persistência-de-dados-em-arquivos-csv)
+  - [Como Compilar e Executar no Terminal do VS Code](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#5-como-compilar-e-executar-no-terminal-do-vs-code)
+
 ## Documentação do projeto
 
 - [Notas de Atualização](https://github.com/eduhsc7/projeto-de-software/wiki/Notas-de-Atualizacao)

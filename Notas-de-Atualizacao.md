@@ -1,5 +1,16 @@
 # Notas de Atualização
 
+## Patch 2026.11.15 — Entrega 4: Implementação em Java e Persistência CSV
+
+Tradução completa do **Diagrama de Sequência Completo (`10-sequencia-completa.png`)** e do **Diagrama de Classes de Projeto (`diagrama-classes-projeto.png`)** em uma implementação prática em **Java** para o cenário **Assinar Plano de Refeições**.
+
+- **Correspondência 1 para 1 com os modelos UML:** implementação integral dos pacotes `boundary` (`TelaIdentificacao`, `TelaContratacao`, `TelaPagamento`), `controller` (`AssinaturaController`), `collection` (`Assinantes`, `Assinaturas`, `Planos`, `PreferenciasAlimentares`, `Cardapios`, `EnderecosEntrega`), `service` (`ProcessadorSMS`, `ProcessadorProtocolo`, `OperadoraCartao`) e `entity` (todas as entidades, tipos de dados e enumerações).
+- **Fluxo Principal e Fluxos Alternativos (FA1, FA2 e FA3):** realização das 15 telas no terminal do VS Code, incluindo bloqueio na 3ª tentativa inválida e substituição de código pendente em **FA1**, validação de vigência/permissão/compatibilidade/limite de pratos principais e ajuste de itens no resumo em **FA2**, e registro de tentativa recusada e repetição de pagamento em **FA3**.
+- **Persistência em arquivos CSV:** gravação e leitura automática na pasta `dados/` (`assinantes.csv`, `codigos_confirmacao.csv`, `planos.csv`, `preferencias_alimentares.csv`, `cardapios.csv`, `itens_cardapio.csv`, `enderecos_entrega.csv`, `assinaturas.csv`, `pedidos.csv`, `itens_pedido.csv`, `entregas.csv` e `pagamentos.csv`).
+- **Documentação na Wiki e no Repositório:** publicação da página [Implementação em Java](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java) e `README.md` com instruções de execução no VS Code.
+
+---
+
 ## Patch 2026.11.09.2 — Versão completa como apresentação principal
 
 A sequência completa de **Assinar Plano de Refeições**, com o fluxo principal e FA1 a FA3 na mesma imagem, passa a ser a apresentação principal da wiki.
