@@ -9,6 +9,7 @@ Esta página documenta a implementação prática em **Java** do cenário de uso
 - [3. Realização do Fluxo Principal e dos Fluxos Alternativos (FA1, FA2 e FA3)](#3-realização-do-fluxo-principal-e-dos-fluxos-alternativos-fa1-fa2-e-fa3)
 - [4. Persistência de Dados em Arquivos CSV](#4-persistência-de-dados-em-arquivos-csv)
 - [5. Como Compilar e Executar no Terminal do VS Code](#5-como-compilar-e-executar-no-terminal-do-vs-code)
+- [6. Vídeo Explicativo](#6-vídeo-explicativo)
 
 ---
 
@@ -93,5 +94,13 @@ Ou para executar diretamente a **Demonstração Automática Guiada** (que percor
 ```bat
 .\executar.bat --demo
 ```
+
+---
+
+## 6. Vídeo Explicativo
+
+O vídeo explicativo apresenta a relação entre o **Diagrama de Sequência Completo**, o **Diagrama de Classes de Projeto** e o **código-fonte em Java**, seguido da demonstração prática do sistema funcionando no terminal do VS Code (exercitando o Fluxo Principal, os Fluxos Alternativos **FA1**, **FA2** e **FA3**, e a persistência em arquivos CSV):
+
+- ▶️ **[Assistir ao Vídeo Explicativo no YouTube (`https://youtu.be/xIyOvPayKi8`)](https://youtu.be/xIyOvPayKi8)**
 
 [← Voltar à página inicial](https://github.com/eduhsc7/projeto-de-software/wiki)

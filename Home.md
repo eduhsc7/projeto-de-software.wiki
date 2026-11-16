@@ -42,6 +42,8 @@ Tradução do Diagrama de Sequência Completo e do Diagrama de Classes de Projet
   - [Realização do Fluxo Principal e dos Fluxos Alternativos (FA1, FA2 e FA3)](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#3-realização-do-fluxo-principal-e-dos-fluxos-alternativos-fa1-fa2-e-fa3)
   - [Persistência de Dados em Arquivos CSV](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#4-persistência-de-dados-em-arquivos-csv)
   - [Como Compilar e Executar no Terminal do VS Code](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#5-como-compilar-e-executar-no-terminal-do-vs-code)
+  - [Vídeo Explicativo da Implementação e Execução](https://github.com/eduhsc7/projeto-de-software/wiki/Implementacao-em-Java#6-vídeo-explicativo)
+- [▶️ Assistir ao Vídeo Explicativo no YouTube (Diagramas UML ↔ Código Java + Execução no Terminal)](https://youtu.be/xIyOvPayKi8)
 
 ## Documentação do projeto
 
